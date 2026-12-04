@@ -1,0 +1,5 @@
+Flask>=3.0
+google-auth>=2.29
+requests>=2.31
+gunicorn>=22.0
+redis>=5.0   # optional: only needed when REDIS_URL is set

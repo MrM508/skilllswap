@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block robots %}noindex,nofollow{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/classroom.css') }}">{% endblock %}
+{% block title %}{{ skill['skill_name'] }} - Classroom{% endblock %}
+
+{% block content %}
+
+
+
+<div class="cr-wrapper">
+    <aside class="cr-sidebar">
+        <div class="cr-sidebar-header">
+            <h3>Classroom</h3>
+            <span>{{ students|length }} Students</span>
+        </div>
+        
+        <div class="cr-sidebar-body">
+            <!-- المجموعة العامة -->
+            <a href="{{ url_for('classroom', skill_id=skill['id'], chat='group') }}" class="cr-user-item {{ 'active' if chat_mode == 'group' }}">
+                <div class="cr-avatar group">#</div>
+                <div class="cr-info">
+                    <strong>All Students</strong>
+                    <small>Group conversation</small>
+                </div>
+            </a>
+
+            <div class="cr-section-title">PRIVATE CONVERSATIONS</div>
+
+            <!-- المعلم (تم تصحيح الرابط هنا) -->
+            {% if not is_teacher %}
+            <a href="{{ url_for('classroom', skill_id=skill['id'], chat='teacher') }}" class="cr-user-item {{ 'active' if chat_mode == 'teacher' }}">
+                <div class="cr-avatar teacher">
+                    {% if teacher_account.profile_picture %}
+                        <img src="{{ url_for('static', filename=teacher_account.profile_picture) }}" alt="">
+                    {% else %}
+                        {{ teacher_account.full_name[0]|upper }}
+                    {% endif %}
+                </div>
+                <div class="cr-info">
+                    <strong>{{ teacher_account.full_name }}</strong>
+                    <small>Your teacher</small>
+                </div>
+            </a>
+            {% endif %}
+
+            <!-- الطلاب (تم تصحيح الروابط هنا) -->
+            {% for student in students %}
+                {% if is_teacher %}
+                <a href="{{ url_for('classroom', skill_id=skill['id'], student_id=student['id']) }}" class="cr-user-item {{ 'active' if active_student and active_student.id == student.id }}">
+                {% else %}
+                <div class="cr-user-item">
+                {% endif %}
+                    <div class="cr-avatar">
+                        {% if student.profile_picture %}
+                            <img src="{{ url_for('static', filename=student.profile_picture) }}" alt="">
+                        {% else %}
+                            {{ (student.full_name or '?')[0]|upper }}
+                        {% endif %}
+                    </div>
+                    <div class="cr-info">
+                        <strong>{{ student.full_name }}</strong>
+                        <small>{% if student.id == current_user.id %}You{% else %}@{{ student.username }}{% endif %}</small>
+                    </div>
+                {% if is_teacher %}
+                </a>
+                {% else %}
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </aside>
+
+    <!-- منطقة الدردشة -->
+    <main class="cr-chat">
+        <div class="cr-chat-header">
+            <div class="cr-avatar" style="width:40px; height:40px;">
+                {% if chat_mode == 'group' %}#{% else %}✉{% endif %}
+            </div>
+            <div>
+                <h2>{{ chat_title }}</h2>
+                <p>{% if chat_mode == 'group' %}Public discussion{% else %}Private conversation{% endif %}</p>
+            </div>
+        </div>
+
+        <div class="cr-messages" id="chat-messages" 
+             data-skill-id="{{ skill.id }}" 
+             data-current-user-id="{{ current_user.id }}"
+             data-chat-type="{{ 'group' if chat_mode == 'group' else 'private' }}"
+             data-peer-id="{{ peer_id }}">
+            
+            {% for msg in messages %}
+                <div class="cr-msg-wrap {{ 'mine' if msg.sender_id == current_user.id else 'other' }}" data-msg-id="{{ msg.id }}">
+                    {% if chat_mode == 'group' and msg.sender_id != current_user.id %}
+                        <div class="cr-msg-sender">{{ msg.sender_name }}</div>
+                    {% endif %}
+                    <div class="cr-msg-bubble">
+                        {{ msg.content }}
+                        <span class="cr-msg-time">{{ (msg.created_at or "")[11:16] }}</span>
+                    </div>
+                </div>
+            {% else %}
+                <div class="cr-empty-chat">
+                    <h3>No messages yet</h3>
+                    <p>Start the conversation!</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <form class="cr-input-area" id="chat-form">
+            <input type="text" id="message-input" placeholder="Write a message..." autocomplete="off" required>
+            <button type="submit" id="send-btn">Send</button>
+        </form>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/pages/classroom.js') }}" defer></script>
+
+{% endblock %}

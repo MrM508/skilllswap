@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Admin Panel{% endblock %} — SkillSwap</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <script src="{{ url_for('static', filename='js/core.js') }}"></script>
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <span class="brand-mark">SS</span>
+        <span>Admin <small>Lvl {{ admin_level }}</small></span>
+      </div>
+      <nav class="admin-nav">
+        <a href="{{ url_for('admin_bp.dashboard') }}" class="{% if request.endpoint=='admin_bp.dashboard' %}active{% endif %}">📊 Dashboard</a>
+        {% if admin_level >= 2 %}
+          <a href="{{ url_for('admin_bp.users_list') }}" class="{% if request.endpoint=='admin_bp.users_list' %}active{% endif %}">👥 Users</a>
+          <a href="{{ url_for('admin_bp.content_management') }}" class="{% if request.endpoint=='admin_bp.content_management' %}active{% endif %}">🛡️ Content Moderation</a>
+          <a href="{{ url_for('admin_bp.classrooms_list') }}" class="{% if request.endpoint=='admin_bp.classrooms_list' %}active{% endif %}">🏫 Classrooms</a>
+        {% endif %}
+        {% if admin_level >= 2 %}
+          <a href="{{ url_for('admin_bp.reports_list') }}" class="{% if request.endpoint=='admin_bp.reports_list' %}active{% endif %}">📢 Reports</a>
+        {% endif %}
+        {% if admin_can('manage.admins') %}
+          <a href="{{ url_for('admin_bp.admins_list') }}" class="{% if request.endpoint=='admin_bp.admins_list' %}active{% endif %}">👑 Admins</a>
+        {% endif %}
+        {% if admin_can('review.content') %}
+          <a href="{{ url_for('admin_bp.reviews_list') }}" class="{% if request.endpoint=='admin_bp.reviews_list' %}active{% endif %}">🕵️ Reviews</a>
+        {% endif %}
+        {% if admin_can('view.audit') %}
+          <a href="{{ url_for('admin_bp.audit_list') }}" class="{% if request.endpoint=='admin_bp.audit_list' %}active{% endif %}">📜 Audit Log</a>
+        {% endif %}
+        <a href="{{ url_for('home') }}">🏠 Back to site</a>
+        <form method="POST" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="side-link">🚪 Logout</button></form>
+        <form method="POST" action="{{ url_for('admin_bp.logout_key') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="side-link danger">🔒 Lock Admin Panel</button></form>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="flash flash-{{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

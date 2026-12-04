@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SkillSwap">
+  <rect width="64" height="64" rx="14" fill="#1e1b4b"/>
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 14l8 8-8 8"/><path d="M14 30v-2a8 8 0 0 1 8-8h26"/>
+    <path d="M24 50l-8-8 8-8"/><path d="M50 34v2a8 8 0 0 1-8 8H16"/>
+  </g>
+</svg>

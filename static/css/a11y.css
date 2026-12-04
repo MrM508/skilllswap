@@ -1,0 +1,42 @@
+/* =========================================================
+   Accessibility layer: skip link, focus, screen-reader text,
+   readable contrast, high-contrast / forced-colours support.
+   ========================================================= */
+.skip-link {
+    position: absolute; inset-inline-start: 12px; top: -60px; z-index: 10000;
+    background: #1e1b4b; color: #fff; padding: 12px 18px; border-radius: 0 0 10px 10px;
+    font-weight: 700; text-decoration: none; transition: top .2s ease;
+}
+.skip-link:focus { top: 0; }
+main:focus { outline: none; }
+
+.sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* visible keyboard focus everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #6558d3; outline-offset: 2px; border-radius: 4px;
+}
+.nav-linner a:focus-visible, .site-footer a:focus-visible { outline-color: #ffd86b; }
+
+/* text that was too light on white (WCAG AA needs 4.5:1) */
+.muted, .muted-text, small, .history-date, .completed-main small, .empty-state small { color: #5c5a70; }
+::placeholder { color: #6b6980; opacity: 1; }
+
+/* touch targets of at least 44px for primary controls */
+button, .btn-primary, .btn-outline, .classroom-btn, .secondary-btn, .enroll-button,
+.nav-linner a, .faq-question { min-height: 44px; }
+input:not([type="checkbox"]):not([type="radio"]), select { min-height: 44px; }
+
+/* respect "reduce transparency/contrast" style preferences */
+@media (prefers-contrast: more) {
+    .flash-toast, .feed-card, .history-card, .learning-card, .admin-card { border: 2px solid currentColor; }
+    a { text-decoration: underline; }
+}
+@media (forced-colors: active) {
+    .btn-primary, .btn-outline, .classroom-btn, button { border: 1px solid ButtonText; }
+    :focus-visible { outline: 3px solid Highlight; }
+}

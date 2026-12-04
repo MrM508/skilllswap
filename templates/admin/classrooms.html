@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% block title %}Classrooms{% endblock %}
+{% block content %}
+<h1>Classrooms</h1>
+<p class="muted">Moderators can read the public group chat only. Private teacher/student conversations are not accessible.</p>
+<div class="admin-card">
+  <table class="admin-table">
+    <thead><tr><th>Skill</th><th>Teacher</th><th>Students</th><th></th></tr></thead>
+    <tbody>
+    {% for s in skills %}
+      <tr>
+        <td>{{ s.skill_name }}</td>
+        <td>{{ s.teacher_name }}</td>
+        <td>{{ s.students }}</td>
+        <td><a href="{{ url_for('admin_bp.classroom_view', skill_id=s.id) }}" class="btn-outline sm" style="text-decoration:none; padding:5px 10px;">View group chat</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">No classrooms yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

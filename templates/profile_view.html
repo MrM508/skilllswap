@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/profile_view.css') }}">{% endblock %}
+{% block title %}{{ user.full_name }} - Profile{% endblock %}
+
+{% block content %}
+
+
+<div class="public-profile-page">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {% if user.profile_picture %}
+                <img alt="" src="{{ url_for('static', filename=user.profile_picture) }}">
+            {% else %}
+                {{ user.full_name[0]|upper }}
+            {% endif %}
+        </div>
+        <div class="profile-info">
+            <h1>{{ user.full_name }}</h1>
+            <p>@{{ user.username }} {% if user.bio %} · {{ user.bio }}{% endif %}</p>
+            
+            <div class="friend-action">
+                {% if is_self %}
+                    <a href="{{ url_for('profile') }}" class="btn-friend btn-primary">Edit My Profile</a>
+                {% elif is_friend %}
+                    <span class="btn-friend btn-success">✅ Friends</span>
+                {% elif friendship and friendship.status == 'pending' %}
+                    <span class="btn-friend btn-disabled">Request Pending</span>
+                {% else %}
+                    <form method="POST" action="{{ url_for('send_friend_request', user_id=user.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button type="submit" class="btn-friend btn-primary">➕ Add Friend</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="skills-section">
+        <h3>Skills Taught</h3>
+        {% if taught_skills %}
+            <div class="skills-grid">
+                {% for s in taught_skills %}
+                    <a href="{{ url_for('skill_details', skill_id=s.id) }}" class="skill-pill">📤 {{ s.skill_name }}</a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="color:#888; font-size:0.9rem;">No skills taught yet.</p>
+        {% endif %}
+
+        <h3>Skills Learned</h3>
+        {% if learned_skills %}
+            <div class="skills-grid">
+                {% for s in learned_skills %}
+                    <a href="{{ url_for('skill_details', skill_id=s.id) }}" class="skill-pill">📥 {{ s.skill_name }}</a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="color:#888; font-size:0.9rem;">No skills completed yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

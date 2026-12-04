@@ -1,0 +1,125 @@
+
+{% extends "base.html" %}
+
+{% block title %}SkillSwap - Login{% endblock %}
+
+{% block robots %}noindex,follow{% endblock %}
+{% block content %}
+
+<div class="login-con">
+
+    <div class="left">
+
+        <a href="{{ url_for('landing') }}"
+           class="brand"
+           style="color: aliceblue;">
+
+            SkillSwap
+
+        </a>
+
+        <h1>Welcome back</h1>
+
+        <p>Continue your skill swaps</p>
+
+        <span class="blob"
+              style="top: 40%; left: 8%; width: 100px; height: 100px;">
+        </span>
+
+        <span class="blob"
+              style="top: 45%; left: 55%; width: 120px; height: 120px;">
+        </span>
+
+        <div class="chip" style="top: 50%; left: 12%;">
+            Python ↔ English
+        </div>
+
+        <div class="chip" style="top: 62%; left: 40%;">
+            Guitar ↔ Design
+        </div>
+
+    </div>
+
+
+    <div class="form-card">
+
+        <h2>Log in</h2>
+
+        <form method="POST"
+              action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label class="label-input" for="login-email">
+                Email
+            </label>
+
+            <input id="login-email"
+                class="input"
+                type="email"
+                name="email"
+                autocomplete="email"
+                required
+            >
+
+            <label class="label-input" for="login-password">
+                Password
+            </label>
+
+            <input id="login-password"
+                class="input"
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                required
+            >
+
+            <p class="forgot-link"><a href="{{ url_for('forgot_password') }}">Forgot your password?</a></p>
+
+            <button
+                type="submit"
+                class="btn-primary login-btn">
+
+                Login
+
+            </button>
+
+        </form>
+
+        <p style="display: flex; flex-direction: row;"><input type="checkbox" required>I agree to the <a href="legal.html"> Terms of Use and Privacy Policy </a>.</p>
+
+        <div class="google-section">
+
+            <div class="google-divider">
+                <span>OR</span>
+            </div>
+
+              <div id="googleButton"
+                  data-login-url="{{ url_for('google_login') }}"
+                  data-client-id="{{ config.get('GOOGLE_CLIENT_ID', '') }}"></div>
+
+            <p id="googleError"
+               class="google-error"></p>
+
+        </div>
+
+
+        <p class="form-footer">
+
+            Don't have an account?
+
+            <a href="{{ url_for('register') }}">
+                Sign up
+            </a>
+            
+            
+        </p>
+        
+    </div>
+
+</div>
+
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="{{ url_for('static', filename='js/google_auth.js') }}" defer></script>
+
+{% endblock %}

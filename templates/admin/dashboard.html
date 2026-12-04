@@ -1,0 +1,60 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Admin Dashboard — Level {{ level }}</h1>
+
+{% if is_super_admin %}
+<div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+    <a href="{{ url_for('admin_bp.download_activity_log') }}" class="btn-primary" style="text-decoration: none; display: flex; align-items: center; gap: 8px;">
+        📥 Download Activity Log (CSV)
+    </a>
+</div>
+<div class="admin-card" style="background: #fff6dc; border-color: #ffd86b; margin-bottom: 20px;">
+  <h3 style="margin-top: 0; color: #8a5a00;">⚡ Quick Level Switcher (Super Admin only)</h3>
+  <div style="display: flex; gap: 10px; align-items: center;">
+    {% if level == 1 %}
+      {% for lvl in (2, 3) %}
+      <form method="POST" action="{{ url_for('admin_bp.switch_level', new_level=lvl) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn-outline">Act as Level {{ lvl }}</button>
+      </form>
+      {% endfor %}
+    {% else %}
+      <a href="{{ url_for('admin_bp.switch_level', new_level=1) }}" class="btn-primary" style="text-decoration:none; padding:10px 20px;">🔒 Return to Level 1</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<div class="admin-stats-grid">
+  <div class="admin-stat"><span>👥</span><strong>{{ stats.users }}</strong><p>Users</p></div>
+  <div class="admin-stat"><span>🚫</span><strong>{{ stats.banned }}</strong><p>Banned / Suspended</p></div>
+  <div class="admin-stat"><span>🎓</span><strong>{{ stats.skills }}</strong><p>Skills</p></div>
+  <div class="admin-stat"><span>🕵️</span><strong>{{ stats.pending_reviews }}</strong><p>Pending Reviews</p></div>
+  {% if can(session.user_id, 'manage.admins') %}
+    <div class="admin-stat"><span>👑</span><strong>{{ stats.admins }}</strong><p>Admins</p></div>
+  {% endif %}
+</div>
+
+<section class="admin-card">
+  <h2>Recent Actions</h2>
+  {% if recent_logs %}
+  <table class="admin-table">
+    <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Reason</th></tr></thead>
+    <tbody>
+    {% for log in recent_logs %}
+      <tr>
+        <td>{{ log.created_at[:16] }}</td>
+        <td>{{ log.actor_name or '—' }}</td>
+        <td><code>{{ log.action }}</code></td>
+        <td>{{ log.target_type or '' }}{% if log.target_id %} #{{ log.target_id }}{% endif %}</td>
+        <td>{{ log.reason or '—' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">No actions yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "admin/base.html" %}
+{% block title %}User Reports{% endblock %}
+{% block content %}
+<h1>User Reports & Suggestions</h1>
+<div class="admin-card">
+  <table class="admin-table">
+    <thead>
+      <tr><th>Date</th><th>User</th><th>Type</th><th>Subject</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for r in reports %}
+      <tr>
+        <td>{{ r.created_at[:10] }}</td>
+        <td>{{ r.full_name }}</td>
+        <td>
+          {% if r.report_type == 'bug' %}🐞 Bug
+          {% elif r.report_type == 'account' %}🚨 Account
+          {% else %}💡 Suggestion{% endif %}
+        </td>
+        <td>{{ r.subject }}</td>
+        <td>
+          {% if r.status == 'pending' %}
+            <span class="badge-warn">Pending</span>
+          {% else %}
+            <span class="badge-success" style="background:#eefbf4; color:#25845c; padding:3px 8px; border-radius:5px;">Resolved</span>
+          {% endif %}
+        </td>
+        <td>
+          <details>
+            <summary>View & Reply</summary>
+            <div style="margin-top: 10px; background: #f9f9f9; padding: 10px; border-radius: 5px;">
+              <p><b>Message:</b> {{ r.message }}</p>
+                {% if r.status == 'pending' %}
+                <form method="POST" action="{{ url_for('admin_bp.resolve_report', report_id=r.id) }}" style="background: #fff; padding: 15px; border-radius: 8px; border: 1px solid #ddd; margin-top: 10px;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    
+                    <label style="font-weight: bold; font-size: 13px;">Admin Reply (Optional):</label>
+                    <textarea name="admin_reply" placeholder="Write a reply to the user..." rows="2" style="width:100%; margin-bottom:10px; padding:8px; border-radius:4px; border:1px solid #ccc;"></textarea>
+                    
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <div style="flex: 1;">
+                            <label style="font-weight: bold; font-size: 13px;">Bonus Points (10-100+):</label>
+                            <input type="number" name="bonus_points" value="0" min="0" max="1000" style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+                        </div>
+                        <div style="flex: 2;">
+                            <label style="font-weight: bold; font-size: 13px;">Reward Message to User:</label>
+                            <input type="text" name="reward_message" placeholder="e.g., Thank you! Your suggestion was brilliant." style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary sm" style="width: 100%;">Mark as Resolved & Send Reward</button>
+                </form>
+                {% else %}
+                    <div style="margin-top: 10px; padding: 10px; background: #eefbf4; border-radius: 5px;">
+                        <p style="margin: 0 0 5px; font-size: 13px;"><b>Admin Reply:</b> {{ r.admin_reply or '—' }}</p>
+                        {% if r.points_awarded > 0 %}
+                            <p style="margin: 0; font-size: 13px; color: #25845c;"><b>Reward:</b> {{ r.points_awarded }} Points</p>
+                            <p style="margin: 0; font-size: 13px; color: #25845c;"><b>Message:</b> {{ r.reward_message }}</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+          </details>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

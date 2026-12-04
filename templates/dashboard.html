@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block robots %}noindex,nofollow{% endblock %}
+{% block title %}SkillSwap - Dashboard{% endblock %}
+
+{% block content %}
+<section class="dash-page">
+    
+    <!-- الترحيب -->
+    <div class="dash-header">
+        <div>
+            <span class="dash-eyebrow">DASHBOARD</span>
+            <h1>Welcome back, {{ current_user['full_name'].split(' ')[0] }}! 👋</h1>
+            <p>Here is an overview of your learning journey and contributions.</p>
+        </div>
+        <a href="{{ url_for('create_skill_page') }}" class="dash-create-btn">＋ Share a Skill</a>
+    </div>
+
+    <div class="dash-layout">
+        
+        <!-- ================= الجانب الأيسر: الإحصائيات والمخطط ================= -->
+        <!-- ================= الجانب الأيسر: الإحصائيات والمخطط ================= -->
+        <aside class="dash-sidebar">
+            
+            <!-- الستريك (Streak) الحقيقي -->
+            <div class="dash-card streak-card">
+                <div class="streak-info">
+                    <span class="streak-fire" {% if streak == 0 %}style="filter: grayscale(1); opacity: 0.5;"{% endif %}>🔥</span>
+                    <div>
+                        <h2>{{ streak }} Day Streak!</h2>
+                        <p>
+                            {% if streak > 0 %}
+                                Keep it up! Learn something new today.
+                            {% else %}
+                                Complete a lesson today to start a streak.
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مخطط جيت هاب (الحقيقي) -->
+            <div class="dash-card">
+                <h3 class="dash-card-title">Learning Contributions</h3>
+                <p class="dash-card-sub">Your activity over the last 3 months</p>
+                
+                <div class="github-chart-container">
+                    <!-- نمرر البيانات عبر data-attribute للجافاسكربت -->
+                    <div class="github-chart" id="contribution-chart" 
+                         data-activity='{{ activity_map | tojson }}'>
+                        <!-- سيتم ملء المربعات هنا عبر JavaScript -->
+                    </div>
+                    <div class="github-legend">
+                        <span>Less</span>
+                        <div class="legend-box level-0"></div>
+                        <div class="legend-box level-1"></div>
+                        <div class="legend-box level-2"></div>
+                        <div class="legend-box level-3"></div>
+                        <div class="legend-box level-4"></div>
+                        <span>More</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الإحصائيات الكتابية الحقيقية -->
+            <div class="dash-card dash-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">🎓</span>
+                    <div>
+                        <strong>{{ taught_count }}</strong>
+                        <p>Skills Taught</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">📚</span>
+                    <div>
+                        <strong>{{ learned_count }}</strong>
+                        <p>Skills Learned</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">⭐</span>
+                    <div>
+                        <strong>{{ user_points }}</strong>
+                        <p>Total Points</p>
+                    </div>
+                </div>
+            </div>
+            
+        </aside>
+        <!-- ================= الجانب الأيمن: الأوسمة والبطاقات ================= -->
+        <main class="dash-main">
+            
+            <!-- الأوسمة (مكان مؤقت) -->
+            <div class="dash-card badges-card">
+                <div class="badges-header">
+                    <h3 class="dash-card-title">Your Badges</h3>
+                    <span class="badges-count">0 Unlocked</span>
+                </div>
+                <div class="badges-empty">
+                    <div class="badge-icon-placeholder">🏅</div>
+                    <p>Keep learning to unlock badges!</p>
+                    <small>Badges will be added in a future update.</small>
+                </div>
+            </div>
+
+            <!-- بطاقات التنقل السريع -->
+            <div class="dash-nav-grid">
+                
+                <!-- إدارة المهارات التي أعلمها -->
+                <a href="{{ url_for('my_taught_skills') }}" class="dash-nav-card color-blue">
+                    <div class="dash-nav-icon">📤</div>
+                    <div>
+                        <h3>Manage Taught Skills</h3>
+                        <p>Edit and track skills you are teaching.</p>
+                    </div>
+                    <span class="dash-nav-arrow">→</span>
+                </a>
+
+                <!-- المهارات التي أتعلمها -->
+                <a href="{{ url_for('my_learning_skills') }}" class="dash-nav-card color-coral">
+                    <div class="dash-nav-icon">📥</div>
+                    <div>
+                        <h3>My Learning</h3>
+                        <p>Continue courses you are currently learning.</p>
+                    </div>
+                    <span class="dash-nav-arrow">→</span>
+                </a>
+
+                <!-- البروفايل -->
+                <a href="{{ url_for('profile') }}" class="dash-nav-card color-yellow">
+                    <div class="dash-nav-icon">👤</div>
+                    <div>
+                        <h3>My Profile</h3>
+                        <p>View and edit your public profile.</p>
+                    </div>
+                    <span class="dash-nav-arrow">→</span>
+                </a>
+
+
+                <a href="{{ url_for('history') }}" class="dash-nav-card color-green">
+                    <div class="dash-nav-icon">🕒</div>
+                    <div>
+                        <h3>Activity History</h3>
+                        <p>Review your past lessons, certificates, and points.</p>
+                    </div>
+                    <span class="dash-nav-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('my_teaching_certificates') }}" class="dash-nav-card color-green">
+                    <div class="dash-nav-icon">🏅</div>
+                    <div>
+                        <h3>Teaching Certificates</h3>
+                        <p>View certificates earned for teaching students.</p>
+                    </div>
+                    <span class="dash-nav-arrow">→</span>
+                </a>
+                <!-- زر سريع للوصول إلى منشوراتي -->
+                <div style="margin-top: 20px;">
+                    <a href="{{ url_for('my_posts') }}" style="display: inline-flex; align-items: center; gap: 10px; background: var(--color-primary); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s;">
+                        📝 My Community Posts
+                    </a>
+                </div>
+            </div>
+        </main>
+
+    </div>
+</section>
+
+<!-- سكريبت لتوليد مخطط جيت هاب -->
+<script src="{{ url_for('static', filename='js/pages/dashboard.js') }}" defer></script>
+{% endblock %}

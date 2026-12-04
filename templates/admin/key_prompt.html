@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} — SkillSwap</title>
+<meta name="csrf-token" content="{{ csrf_token }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"></head>
+<body>
+<div style="max-width:400px; margin:100px auto; padding:30px; background:#fff; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,.1); font-family:sans-serif; text-align:center;">
+  <h2 style="color:#1e1b4b;">{{ title }}</h2>
+  <p style="color:#666; font-size:14px;">{{ text }}</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<p style="color:#c53e4d; font-size:14px;">{{ msg }}</p>{% endfor %}
+  {% endwith %}
+  {% if form %}
+  <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="password" name="{{ field }}" placeholder="Master key" required autocomplete="off"
+           style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box;">
+    <button type="submit" style="width:100%; padding:12px; background:#ff6b5b; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">{{ button }}</button>
+  </form>
+  {% endif %}
+  <p style="margin-top:20px;"><a href="{{ url_for('home') }}">← Back to site</a></p>
+</div></body></html>

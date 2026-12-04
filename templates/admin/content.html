@@ -1,0 +1,62 @@
+{% extends "admin/base.html" %}
+{% block title %}Content Moderation{% endblock %}
+{% block content %}
+<h1>Content Moderation</h1>
+
+<section class="admin-card">
+  <h2>Community Posts</h2>
+  <table class="admin-table">
+    <thead><tr><th>Author</th><th>Content</th><th>Type</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for p in posts %}
+      <tr>
+        <td>{{ p.author_name }}</td>
+        <td>{{ p.content[:100] }}{% if p.content|length > 100 %}…{% endif %}</td>
+        <td>{{ p.post_type }}</td>
+        <td>
+          {% if p.post_type == 'suspended' %}
+          <form method="POST" action="{{ url_for('admin_bp.restore_post', post_id=p.id) }}" style="display:inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn-outline sm">Restore</button>
+          </form>
+          {% else %}
+          <form method="POST" action="{{ url_for('admin_bp.suspend_post', post_id=p.id) }}" style="display:inline" data-confirm="Suspend this post?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn-danger sm">Suspend</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="admin-card">
+  <h2>Skills & Courses</h2>
+  <table class="admin-table">
+    <thead><tr><th>Teacher</th><th>Skill Name</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for s in skills %}
+      <tr>
+        <td>{{ s.teacher_name }}</td>
+        <td>{{ s.skill_name }}</td>
+        <td>
+          {% if not s.published %}
+          <form method="POST" action="{{ url_for('admin_bp.restore_skill', skill_id=s.id) }}" style="display:inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn-outline sm">Restore</button>
+          </form>
+          {% else %}
+          <form method="POST" action="{{ url_for('admin_bp.suspend_skill', skill_id=s.id) }}" style="display:inline" data-confirm="Suspend this skill?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn-danger sm">Suspend</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

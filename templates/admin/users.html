@@ -1,0 +1,77 @@
+{% extends "admin/base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<h1>Users</h1>
+
+<form method="GET" class="admin-form-row">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search email / name / username">
+  <button type="submit" class="btn-primary">Search</button>
+</form>
+
+<table class="admin-table">
+  <thead><tr><th>User</th><th>Points</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>
+        <strong>{{ u.full_name }}</strong><br>
+        <small>{{ u.email }}</small>
+      </td>
+      <td>{{ u.points }}</td>
+      <td>
+        {% if u.is_banned %}<span class="badge-danger">Banned</span>{% endif %}
+        {% if u.suspended_until %}<span class="badge-warn">Until {{ u.suspended_until[:16] }}</span>{% endif %}
+        {% if u.active_bans %}<small>({{ u.active_bans }} active)</small>{% endif %}
+      </td>
+      <td class="actions-cell">
+        {% if admin_can('warn.user') %}
+        <details>
+          <summary>Warn</summary>
+          <form method="POST" action="{{ url_for('admin_bp.users_warn', target_id=u.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="text" name="reason" placeholder="Reason" required>
+            <button type="submit" class="btn-outline sm">Send Warning</button>
+          </form>
+        </details>
+        {% endif %}
+
+        {% if admin_can('grant.points') %}
+        <details>
+          <summary>Points</summary>
+          <form method="POST" action="{{ url_for('admin_bp.users_grant_points', target_id=u.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="number" name="amount" placeholder="e.g. 100" required>
+            <input type="text" name="reason" placeholder="Reason">
+            <button type="submit" class="btn-outline sm">Grant</button>
+          </form>
+        </details>
+        {% endif %}
+
+        {% if admin_can('ban.user') %}
+          {% if u.is_banned or u.suspended_until %}
+            <form method="POST" action="{{ url_for('admin_bp.users_unban', target_id=u.id) }}" style="display:inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit" class="btn-outline sm">Unban</button>
+            </form>
+          {% else %}
+            <details>
+              <summary>Ban</summary>
+              <form method="POST" action="{{ url_for('admin_bp.users_ban', target_id=u.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <select name="ban_type">
+                  <option value="temp">Temporary</option>
+                  <option value="permanent">Permanent</option>
+                </select>
+                <input type="number" name="duration_hours" placeholder="Hours (temp)">
+                <input type="text" name="reason" placeholder="Reason">
+                <button type="submit" class="btn-danger sm">Apply</button>
+              </form>
+            </details>
+          {% endif %}
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% block title %}Group chat — {{ skill.skill_name }}{% endblock %}
+{% block content %}
+<h1>Group chat: {{ skill.skill_name }}</h1>
+<p><a href="{{ url_for('admin_bp.classrooms_list') }}">← Back</a> · <span class="muted">Read-only · latest 200 messages</span></p>
+<div class="admin-card">
+  <table class="admin-table">
+    <thead><tr><th>Time</th><th>Sender</th><th>Message</th></tr></thead>
+    <tbody>
+    {% for m in messages %}
+      <tr><td>{{ m.created_at[:16] }}</td><td>{{ m.sender_name }}</td><td>{{ m.content }}</td></tr>
+    {% else %}
+      <tr><td colspan="3" class="muted">No messages.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

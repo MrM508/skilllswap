@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block title %}SkillSwap - Create a skill{% endblock %}
+{% block content %}
+
+
+<section class="cs">
+    <h1 class="cs-title">Create a Skill</h1>
+    <p class="cs-sub">Share what you master</p>
+
+    <div class="cs-layout">
+        <div class="cs-card" id="main-card"></div>
+
+        <aside class="cs-card cs-side" id="side-card"></aside>
+    </div>
+</section>
+
+<!-- السكربت مدمج هنا بعد العناصر لأنه يبحث عنها فور تحميله -->
+<script src="{{ url_for('static', filename='js/pages/create_skill.js') }}" defer></script>
+{% endblock %}

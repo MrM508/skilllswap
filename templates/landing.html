@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+{% block title %}SkillSwap - Teach what you master, learn what you want{% endblock %}
+{% block og_title %}SkillSwap - Free skill-exchange learning community{% endblock %}
+{% block description %}Learn new skills for free by teaching what you already know. Structured lessons, exams, certificates and a friendly community on SkillSwap.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/landing.css') }}">{% endblock %}
+{% block content %}
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@type": "WebSite", "name": "SkillSwap", "url": site_url,
+    "description": "Free community to exchange knowledge: teach what you master, learn what you want.",
+    "potentialAction": {"@type": "SearchAction", "target": site_url ~ "/search?q={query}", "query-input": "required name=query"}} | tojson }}
+</script>
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-contant">
+        <h1 id="hero-title" class="anim-in">Teach what you master, and learn what you want</h1>
+        <p class="anim-in d1">Swap knowledge for knowledge: a free, collaborative community for growth.</p>
+        <div class="cta-btns anim-in d2">
+            <a href="{% if current_user %}{{ url_for('home') }}{% else %}{{ url_for('register') }}{% endif %}" class="btn-primary">{% if current_user %}Go to my learning space{% else %}Get Started For Free{% endif %}</a>
+            <a href="#how_it_works" class="btn-outline">See How It Works</a>
+        </div>
+    </div>
+    <div class="hero-img" aria-hidden="true">
+        <div class="stage">
+            <div class="circle"></div>
+
+            <div class="badge">
+            <svg viewBox="0 0 24 24"><path d="M10 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg>
+            New Skills Added Today
+            </div>
+
+            <div class="card c1">
+            <div class="tile t-blue">
+                <svg viewBox="0 0 24 24"><path d="M12 3c-3 0-4.5 1-4.5 3v2h4.5v1H6c-2 0-3 1.5-3 4s1 4 3 4h1.5v-2.5c0-1.5 1-2.5 2.5-2.5h4c1.2 0 2-.8 2-2V6c0-2-1.5-3-4.5-3z"/><path d="M12 21c3 0 4.5-1 4.5-3v-2H12v-1h6c2 0 3-1.5 3-4s-1-4-3-4h-1.5v2.5c0 1.5-1 2.5-2.5 2.5h-4c-1.2 0-2 .8-2 2v4c0 2 1.5 3 4.5 3z"/><circle cx="9.5" cy="5.5" r=".6"/><circle cx="14.5" cy="18.5" r=".6"/></svg>
+            </div>
+            <div class="label">Python <span class="arrows">⇄</span> English</div>
+            <div class="tile t-blue">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H10l-4 4v-4H4a1 1 0 01-1-1V6a1 1 0 011-1z"/><circle cx="8" cy="11" r=".5"/><circle cx="12" cy="11" r=".5"/><circle cx="16" cy="11" r=".5"/></svg>
+            </div>
+            </div>
+
+            <div class="guitar mini">
+            <svg viewBox="0 0 48 48"><path d="M30 18l10-10M36 6l6 6M26 22c-3-3-7-1-9 2-1 2-3 2-5 3-4 2-5 7-2 10s8 2 10-2c1-2 1-4 3-5 3-2 5-6 3-8z"/><circle cx="19" cy="31" r="2"/><path d="M12 38l-3 3"/></svg>
+            </div>
+            <div class="card c2">
+            <div class="tile t-pink">
+                <svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M9 10l11-2"/></svg>
+            </div>
+            <div class="label">Guitar <span class="arrows">⇄</span> Design</div>
+            <div class="tile t-peach">
+                <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s-.5-2 1-2H17a4 4 0 004-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/><circle cx="17" cy="11" r="1"/></svg>
+            </div>
+            </div>
+
+            <div class="card c3">
+            <div class="tile t-blue">
+                <svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 01-1-7.8A4.5 4.5 0 0112 4a4.5 4.5 0 016 2.2A4 4 0 0117 14z"/><path d="M7 14v6h10v-6M10 17v2M12 17v2M14 17v2"/></svg>
+            </div>
+            <div class="label">Cooking <span class="arrows">⇄</span> Math
+                <rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/><rect x="6" y="8" width="4" height="4" fill="#c60b1e"/>
+                </svg>
+            </div>
+            </div>
+
+            <div class="mini bulb-top">
+            <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z"/><path d="M12 0v1M3.5 4l.8.8M20.5 4l-.8.8M1 11h1M22 11h1" transform="translate(0 1)"/></svg>
+            </div>
+
+            <div class="stat"><strong>500+</strong><span>categories</span></div>
+
+            <div class="mini books">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="4" height="16" rx=".8"/><rect x="9" y="4" width="4" height="16" rx=".8"/><path d="M15.5 5.5l3.8-1 3 14.5-3.8 1z"/></svg>
+            </div>
+
+            <div class="progress">
+            <h4>My Weekly Progress</h4>
+            <div class="bars">
+                <div class="bar b" style="height:80%"></div>
+                <div class="bar r" style="height:52%"></div>
+                <div class="bar b" style="height:100%"></div>
+                <div class="bar r" style="height:76%"></div>
+                <div class="bar b ghost" style="height:38%; --g:34%"></div>
+                <div class="bar r ghost" style="height:30%; --g:22%"></div>
+                <div class="bar b ghost" style="height:32%; --g:64%"></div>
+            </div>
+            </div>
+
+            <div class="mini bulb-bottom">
+            <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></svg>
+            </div>
+            <div class="mini book">
+            <svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14M5.5 8h3M5.5 11h3M5.5 14h3M15.5 8h3M15.5 11h3M15.5 14h3"/></svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="how-it-work" id="how_it_works" aria-labelledby="how-title">
+    <h2 class="how-it-work-title" id="how-title" data-reveal>How It Works</h2>
+    <div class="learncards-contener">
+        <div class="learncard" data-reveal>
+            <h2>Create Account</h2>
+            <div class="card-number">
+                <span>1</span>
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user preview-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Join the Community</h3>
+            <p>Set up your profile and start your learning journey and show your skills</p>
+            <span class="time">1 min</span>
+        </div>
+        <div class="step" aria-hidden="true">→</div>
+        <div class="learncard" data-reveal>
+            <h2>Search</h2>
+            <div class="card-number">
+                <span>2</span>
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>              
+            </div>
+            <h3>Discover</h3>
+            <p>Explore potential partners and search for members with matching interests and goals</p>
+            <span class="time">2 min</span>
+        </div>
+        <div class="step" aria-hidden="true">→</div>
+        <div class="learncard" data-reveal>
+            <h2>Learn Or Teach</h2>
+            <div class="card-number">
+                <span>3</span>
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-left preview-icon"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+            </div>
+            <h3>Start Swapping</h3>      
+            <p>Connect with others to initiate a skill exchange ,and share your knowledge</p>
+            <span class="time">Start now</span>
+        </div>
+    </div>
+</section>
+<section class="About" id="About" aria-labelledby="about-title">
+    <h2 id="about-title" data-reveal>About SkillSwap</h2>
+
+    <div class="About-contener">
+        <div class="About_skillswap" data-reveal>
+            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-quote preview-icon"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
+            <h2>Our Philosophy: Knowledge isn't bought, it's exchanged</h2>
+            <p>In today's world, skills are the new currency, yet accessing quality learning often comes with a high price tag. At SkillSwap, we believe that every individual possesses a valuable skill—whether it's coding, cooking, graphic design, or speaking a new language—that could be the key to someone else's learning journey.</p>
+        </div>
+        <div class="our-vision" data-reveal>
+            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb preview-icon"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>           
+            <h2>Our Vision: Borderless education, unlimited growth </h2>
+            <p>To break down the financial and social barriers to education. We are building a global community where anyone can level up their skills by simply trading the knowledge they already have. We aren't just building a platform; we are building a "Skill Economy" based on fair exchange.</p>
+        </div>
+    </div>
+    <div class="why-contener"  id="why">
+        <h2 class="why-title">Why SkillSwap?</h2>
+        <div class="why-cards-con">
+            <div class="why-card-linner" data-reveal>
+                <div class="why-card card1">
+                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap preview-icon"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+                    <h3>Completely Free Learning: </h3>
+                    <p>No money involved. Your currency is your expertise.</p>
+                </div>
+                <div class="card-highlight">
+                    <span class="highlight-number" data-count="0" data-suffix="$">0$</span>
+                    <p>cost</p>
+                </div>
+            </div>
+            <div class="why-card-linner" data-reveal>
+                <div class="why-card card2">
+                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-messages-square preview-icon"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>                    
+                    <h3>Direct Connections:</h3>
+                    <p> We connect you with passionate individuals who are eager to learn what you master and teach what you need.</p>
+                </div>
+                <div class="card-highlight">
+                    <span class="highlight-number" data-count="100" data-suffix="+">100+</span>
+                    <p>skills</p>
+                </div>
+            </div>
+            <div class="why-card-linner" data-reveal>
+                <div class="why-card card3">
+                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up preview-icon"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>                   
+                    <h3>Community-Driven Growth: </h3>
+                    <p>We foster a culture of collaboration over competition, empowering everyone to grow together.</p>
+                </div>
+                <div class="card-highlight">
+                    <span class="highlight-number">Global</span>
+                    <p>community</p>
+                </div>
+            </div>  
+        </div>
+    </div>
+</section>
+
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+
+    <h2 class="faq-title" id="faq-title" data-reveal>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+
+        <button type="button"
+                class="faq-question"
+                aria-expanded="false" id="faq-q1" aria-controls="faq-a1">
+
+            <span>What is SkillSwap and how does it work?</span>
+
+            <span class="faq-icon" aria-hidden="true">+</span>
+
+        </button>
+
+        <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
+            <p>
+                SkillSwap is a peer-to-peer learning community
+                where you can trade knowledge instead of money.
+                You teach a skill you've mastered in exchange
+                for learning a skill you want from someone else.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="faq-item">
+
+        <button type="button"
+                class="faq-question"
+                aria-expanded="false" id="faq-q2" aria-controls="faq-a2">
+
+            <span>Is SkillSwap completely free?</span>
+
+            <span class="faq-icon" aria-hidden="true">+</span>
+
+        </button>
+
+        <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2">
+            <p>
+                Yes! Our core philosophy is "Knowledge isn't
+                bought, it's exchanged." There are no
+                subscription fees or hidden costs.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="faq-item">
+
+        <button type="button"
+                class="faq-question"
+                aria-expanded="false" id="faq-q3" aria-controls="faq-a3">
+
+            <span>Do I need to be an expert to teach a skill?</span>
+
+            <span class="faq-icon" aria-hidden="true">+</span>
+
+        </button>
+
+        <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3">
+            <p>
+                Not at all. Whether you're teaching the basics
+                of cooking or a programming language, if you
+                have knowledge to share, you can join and help others.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="final-cta" aria-labelledby="cta-title" data-reveal>
+    <h2 id="cta-title">Ready to swap knowledge?</h2>
+    <p>Create a free account in one minute and start learning today.</p>
+    <a href="{% if current_user %}{{ url_for('home') }}{% else %}{{ url_for('register') }}{% endif %}" class="btn-primary">{% if current_user %}Continue learning{% else %}Join SkillSwap{% endif %}</a>
+</section>
+
+<!-- 
+<a href="https://storyset.com/web">Web illustrations by Storyset</a>
+<a href="https://storyset.com/idea">Idea illustrations by Storyset</a>
+<a href="https://storyset.com/phone">Phone illustrations by Storyset</a>
+<a href="https://storyset.com/education">Education illustrations by Storyset</a>
+<a href="https://storyset.com/technology">Technology illustrations by Storyset</a>
+t">Milad Fakurian</a> on <a href="https://unsplash.com/photos/abstract-purple-wave-gradient-background-seA-FPPXL-M?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+-->
+
+<script src="{{ url_for('static', filename='js/pages/landing.js') }}" defer></script>
+{% endblock %}

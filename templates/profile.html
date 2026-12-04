@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block robots %}noindex,nofollow{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/profile.css') }}">{% endblock %}
+{% block title %}My Profile - SkillSwap{% endblock %}
+
+{% block content %}
+
+
+<section class="profile-page">
+    
+    <!-- Profile Header -->
+    <div class="profile-header-card">
+        <div class="profile-avatar-wrap">
+            <div class="profile-avatar">
+                {% if user['profile_picture'] %}
+                    <img src="{{ url_for('static', filename=user['profile_picture']) }}" alt="Profile">
+                {% else %}
+                    {{ user['full_name'][0]|upper }}
+                {% endif %}
+            </div>
+        </div>
+        <div class="profile-info">
+            <h1>{{ user['full_name'] }}</h1>
+            <span class="profile-username">@{{ user['username'] }} · {{ user['points'] }} Points</span>
+            <p class="profile-bio">{{ user['bio'] or 'No bio added yet. Tell others about yourself!' }}</p>
+        </div>
+    </div>
+
+    <div class="profile-layout">
+        <!-- Sidebar: Edit Form -->
+        <aside class="edit-card">
+            <h3>✏️ Edit Profile</h3>
+            <form method="POST" action="{{ url_for('edit_profile') }}" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="form-group">
+                    <label>Profile Picture</label>
+                    <input type="file" name="profile_picture" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>Display Name</label>
+                    <input aria-label="Full Name" type="text" name="full_name" value="{{ user['full_name'] }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea aria-label="Write a short description..." name="bio" placeholder="Write a short description...">{{ user['bio'] or '' }}</textarea>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-top: 15px; background: #f8f9ff; padding: 10px; border-radius: 8px;">
+                    <input type="checkbox" name="is_private" id="is_private" value="1" {% if user['is_profile_private'] %}checked{% endif %} style="width: 18px; height: 18px; accent-color: var(--color-accent); cursor: pointer;">
+                    <label for="is_private" style="margin: 0; cursor: pointer; font-weight: 600; color: #555;">🔒 Make my profile private</label>
+                </div>                
+                <button type="submit" class="save-btn">Save Changes</button>
+            </form>
+        </aside>
+
+        <!-- Main Content: Tabs -->
+        <main class="content-card">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="tab-skills">📚 Skills</button>
+                <button class="tab-btn" data-tab="tab-badges">🏅 Badges & Certs</button>
+                <button class="tab-btn" data-tab="tab-friends">🤝 Friends</button>
+            </div>
+
+            <!-- Tab 1: Skills -->
+            <div id="tab-skills" class="tab-content active">
+                <h3 style="margin-top:0;">Skills I Taught</h3>
+                {% if taught_skills %}
+                    <div class="skills-list" style="margin-bottom: 30px;">
+                        {% for skill in taught_skills %}
+                            <a href="{{ url_for('skill_details', skill_id=skill['id']) }}" class="skill-tag">📤 {{ skill['skill_name'] }}</a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="empty-state" style="padding:10px 0;">You haven't taught any skills yet.</p>
+                {% endif %}
+
+                <hr style="border:0; border-top:1px solid #eee; margin: 25px 0;">
+
+                <h3>Skills I Learned</h3>
+                {% if learned_skills %}
+                    <div class="skills-list">
+                        {% for skill in learned_skills %}
+                            <a href="{{ url_for('skill_details', skill_id=skill['id']) }}" class="skill-tag">📥 {{ skill['skill_name'] }}</a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="empty-state" style="padding:10px 0;">You haven't completed any skills yet.</p>
+                {% endif %}
+            </div>
+
+            <!-- Tab 2: Badges & Certificates -->
+            <div id="tab-badges" class="tab-content">
+                <h3 style="margin-top:0;">My Badges</h3>
+                <div class="badge-grid" style="margin-bottom: 30px;">
+                    <!-- Placeholder Badges for now -->
+                    <div class="badge-item">
+                        <div class="badge-icon">🌱</div>
+                        <div class="badge-title">First Steps</div>
+                    </div>
+                    <div class="badge-item" style="opacity: 0.4;">
+                        <div class="badge-icon">🔥</div>
+                        <div class="badge-title">7 Day Streak</div>
+                    </div>
+                </div>
+
+                <hr style="border:0; border-top:1px solid #eee; margin: 25px 0;">
+
+                <h3>Certificates Earned (Learner)</h3>
+                {% if student_certs %}
+                    <div class="cert-list">
+                        {% for cert in student_certs %}
+                            <div class="cert-item">
+                                <div class="cert-info">
+                                    <h4>{{ cert['skill_name'] }}</h4>
+                                    <small>Issued on {{ cert['issued_at'][:10] }}</small>
+                                </div>
+                                <a href="{{ url_for('certificate', certificate_id=cert['id']) }}" class="cert-btn">View</a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="empty-state" style="padding:10px 0;">No learning certificates yet.</p>
+                {% endif %}
+
+                <hr style="border:0; border-top:1px solid #eee; margin: 25px 0;">
+
+                <h3>Teaching Certificates (Teacher)</h3>
+                {% if teaching_certs %}
+                    <div class="cert-list">
+                        {% for cert in teaching_certs %}
+                            <div class="cert-item">
+                                <div class="cert-info">
+                                    <h4>{{ cert['skill_name'] }}</h4>
+                                    <small>Taught {{ cert['learner_name'] }} · {{ cert['issued_at'][:10] }}</small>
+                                </div>
+                                <a href="{{ url_for('teaching_certificate', cert_id=cert['id']) }}" class="cert-btn" style="background:#eefbf4; color:#25845c;">View</a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="empty-state" style="padding:10px 0;">No teaching certificates yet.</p>
+                {% endif %}
+            </div>
+
+            {% if pending_requests %}
+            <div class="friend-requests-section" style="background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                <h3 style="color: var(--color-primary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    👋 Friend Requests 
+                    <span style="background: var(--color-cta); color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem;">
+                        {{ pending_requests|length }}
+                    </span>
+                </h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    {% for req in pending_requests %}
+                    <div style="display: flex; align-items: center; justify-content: space-between; background: #f9f9f9; padding: 10px 15px; border-radius: 8px;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <img src="{{ url_for('static', filename=req.profile_picture or 'default-avatar.png') }}" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                            <div>
+                                <strong style="display: block; color: #333;">{{ req.full_name }}</strong>
+                                <span style="font-size: 0.85rem; color: #777;">@{{ req.username }}</span>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px;">
+                            <!-- زر القبول -->
+                            <form action="{{ url_for('accept_friend_request', request_id=req.request_id) }}" method="POST" style="margin: 0;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <button type="submit" style="background: #25845c; color: white; border: none; padding: 6px 15px; border-radius: 6px; cursor: pointer; font-weight: bold;">Accept</button>
+                            </form>
+                            <!-- زر الرفض -->
+                            <form action="{{ url_for('decline_friend_request', request_id=req.request_id) }}" method="POST" style="margin: 0;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <button type="submit" style="background: #d93025; color: white; border: none; padding: 6px 15px; border-radius: 6px; cursor: pointer; font-weight: bold;">Decline</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- ✅ قسم قائمة الأصدقاء -->
+            <div class="friends-list-section" style="background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                <h3 style="color: var(--color-primary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    🤝 My Friends
+                    <span style="background: var(--color-brand-blue); color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem;">
+                        {{ friends|length }}
+                    </span>
+                </h3>
+                
+                {% if friends %}
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+                        {% for friend in friends %}
+                        <div style="display: flex; align-items: center; gap: 12px; background: #f9f9f9; padding: 10px; border-radius: 8px; border: 1px solid #eee;">
+                            <img src="{{ url_for('static', filename=friend.profile_picture or 'default-avatar.png') }}" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                            <div>
+                                <a href="{{ url_for('view_profile', user_id=friend.id) }}" style="font-weight: bold; color: #333; text-decoration: none; display: block;">
+                                    {{ friend.full_name }}
+                                </a>
+                                <span style="font-size: 0.8rem; color: #777;">@{{ friend.username }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p style="color: #666; text-align: center; margin: 0;">You haven't added any friends yet.</p>
+                {% endif %}
+            </div>
+            
+        </main>
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/pages/profile.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,13 @@
+/* Right-to-left overrides (loaded when the Arabic UI is selected). */
+body { direction: rtl; text-align: start; }
+.nav-linner, .footer-sections, .history-card, .post-header, .comment, .learning-item-top,
+.cr-user-item, .skill-card-footer, .skill-owner, .progress-row, .manage-header { direction: rtl; }
+.cr-msg-wrap.mine { align-self: flex-start; align-items: flex-start; }
+.cr-msg-wrap.other { align-self: flex-end; align-items: flex-end; }
+.cr-msg-time { text-align: start; }
+.quick-arrow, .dash-nav-arrow, .skill-card-arrow { display: inline-block; transform: scaleX(-1); }
+.quick-card:hover .quick-arrow, .dash-nav-card:hover .dash-nav-arrow { transform: scaleX(-1) translateX(4px); }
+.flash-container { left: 20px; right: auto; }
+.admin-nav a, .side-link { text-align: right; }
+input[type="email"], input[type="password"], input[type="url"], code { direction: ltr; text-align: left; }
+.admin-table th, .admin-table td { text-align: right; }

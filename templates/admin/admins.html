@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+{% block title %}Admins{% endblock %}
+{% block content %}
+<h1>Admins Management</h1>
+
+<section class="admin-card">
+  <h2>Appoint new admin</h2>
+  <form method="POST" action="{{ url_for('admin_bp.admins_appoint') }}" class="admin-form-row">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="email" name="email" placeholder="user@example.com" required>
+    <select name="level">
+      {% if admin_can('manage.admins') %}
+        <option value="2">Level 2 — Moderator</option>
+      {% endif %}
+      <option value="3">Level 3 — Junior</option>
+    </select>
+    <input type="text" name="reason" placeholder="Reason (logged)">
+    <button type="submit" class="btn-primary">Appoint</button>
+  </form>
+</section>
+
+<section class="admin-card">
+  <h2>Current admins</h2>
+  <table class="admin-table">
+    <thead><tr><th>User</th><th>Level</th><th>Appointed</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for a in admins %}
+      <tr>
+        <td>
+          <strong>{{ a.full_name }}</strong><br>
+          <small>{{ a.email }}</small>
+          {% if not a.is_active %}<span class="badge-muted">inactive</span>{% endif %}
+        </td>
+        <td>L{{ a.level }}{% if not a.appointed_by %} <small>(owner)</small>{% endif %}</td>
+        <td>{{ a.appointed_at[:10] }}</td>
+        <td class="actions-cell">
+          {% if a.user_id != session.user_id and a.appointed_by and admin_can('delete.admin') %}
+            <form method="POST" action="{{ url_for('admin_bp.admins_deactivate', target_id=a.user_id) }}" style="display:inline" data-confirm="Deactivate this admin?">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <input type="text" name="reason" placeholder="Reason" required maxlength="300">
+              <button type="submit" class="btn-danger sm">Deactivate</button>
+            </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

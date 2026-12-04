@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block title %}Private Profile{% endblock %}
+{% block content %}
+<div style="text-align: center; padding: 100px 20px; max-width: 500px; margin: 0 auto;">
+    <div style="font-size: 4rem; margin-bottom: 20px;">🔒</div>
+    <h1 style="color: #1e1b4b; margin-bottom: 10px;">This profile is private</h1>
+    <p style="color: #666; margin-bottom: 25px;">You need to be friends with {{ user.full_name }} to view their full profile.</p>
+    
+    {% if not friendship %}
+    <form method="POST" action="{{ url_for('send_friend_request', user_id=user.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" style="background: #5e4dcd; color: white; padding: 12px 24px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 1rem;">➕ Send Friend Request</button>
+    </form>
+    {% else %}
+        <p style="color: #c18b18; font-weight: 700;">Friend request pending...</p>
+    {% endif %}
+</div>
+{% endblock %}

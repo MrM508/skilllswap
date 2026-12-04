@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block robots %}noindex,nofollow{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/history.css') }}">{% endblock %}
+{% block title %}SkillSwap - Activity History{% endblock %}
+
+{% block content %}
+<section class="history-page">
+    <div class="history-header">
+        <div>
+            <span class="home-eyebrow">ACTIVITY LOG</span>
+            <h1>Your History</h1>
+            <p>Track your learning journey, certificates, and point transactions.</p>
+        </div>
+    </div>
+
+    <!-- شريط البحث -->
+    <form class="history-search" method="GET" action="{{ url_for('history') }}">
+        <span class="search-symbol">⌕</span>
+        <input aria-label="Search your history..." type="search" name="q" value="{{ query }}" placeholder="Search your history...">
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- قائمة السجل -->
+    <div class="history-timeline">
+        {% if activities %}
+            {% for activity in activities %}
+                <div class="history-card">
+                    <div class="history-icon" style="--activity-color: {{ activity.color }};">
+                        {{ activity.icon }}
+                    </div>
+                    <div class="history-content">
+                        <h3>{{ activity.title }}</h3>
+                        <span class="history-date">{{ activity.date[:16] }}</span>
+                    </div>
+                    {% if activity.points != 0 %}
+                        <div class="history-points {{ 'negative' if activity.points < 0 else 'positive' }}">
+                            {{ activity.points }} Pts
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-skills">
+                <div class="empty-icon">📭</div>
+                <h3>No history found</h3>
+                <p>Your activities will appear here once you start learning.</p>
+                <a href="{{ url_for('home') }}">Explore Skills</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+
+{% endblock %}

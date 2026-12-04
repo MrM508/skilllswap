@@ -1,0 +1,37 @@
+.filters-bar {
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  border: 1px solid #e7e5f1;
+  margin-top: 20px;
+  box-shadow: 0 4px 15px rgba(30,27,75,.04);
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-group label {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+}
+
+.filter-group select {
+  padding: 8px 12px;
+  border: 1px solid #dedbe9;
+  border-radius: 8px;
+  font-family: inherit;
+  outline: none;
+  background: #faf9fd;
+  cursor: pointer;
+}
+
+.filter-group select:focus {
+  border-color: var(--color-accent);
+}

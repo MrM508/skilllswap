@@ -1,0 +1,132 @@
+.public-profile-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 5%;
+}
+
+.profile-header {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(30,27,75,.06);
+  border: 1px solid #eae8f3;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(120deg, #25215f, #6558d3);
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid white;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #6558d3;
+  position: relative;
+  z-index: 1;
+  margin-top: 20px;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-info {
+  z-index: 1;
+  margin-top: 40px;
+  flex: 1;
+}
+
+.profile-info h1 {
+  margin: 0 0 5px;
+  font-size: 1.8rem;
+  color: #1e1b4b;
+}
+
+.profile-info p {
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.friend-action {
+  margin-top: 15px;
+}
+
+.btn-friend {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: #5e4dcd;
+  color: white;
+}
+
+.btn-success {
+  background: #eefbf4;
+  color: #25845c;
+  border: 1px solid #a8e6c3;
+}
+
+.btn-disabled {
+  background: #eee;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.skills-section {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  border: 1px solid #eae8f3;
+}
+
+.skills-section h3 {
+  margin-top: 0;
+  color: #1e1b4b;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.skill-pill {
+  background: #efedff;
+  color: #6558d3;
+  padding: 8px 15px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}

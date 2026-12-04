@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block robots %}noindex,nofollow{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/my_learning.css') }}">{% endblock %}
+{% block title %}SkillSwap - My Learning{% endblock %}
+
+{% block content %}
+<section class="manage-page">
+
+    <!-- الترحيب -->
+    <div class="manage-header">
+        <div>
+            <span class="home-eyebrow">LEARNING DASHBOARD</span>
+            <h1>My Learning</h1>
+            <p>Track your progress, open your courses, and print your certificates.</p>
+        </div>
+        <a href="{{ url_for('home') }}" class="dash-create-btn">＋ Explore Skills</a>
+    </div>
+
+    <div class="learning-layout">
+
+        <!-- ============= الجانب الأيمن: المهارات الجارية ============= -->
+        <main class="learning-main">
+            <div class="learning-columns">
+
+                <!-- المهارات التي أتعلمها الآن -->
+                <div class="learning-card">
+                    <div class="learning-card-header">
+                        <h2>📥 Currently Learning</h2>
+                        <span class="count-badge">{{ in_progress|length }}</span>
+                    </div>
+
+                    {% if in_progress %}
+                        <div class="learning-list">
+                            {% for item in in_progress %}
+                            <div class="learning-item">
+                                <div class="learning-item-top">
+                                    <div>
+                                        <h3>{{ item.skill_name }}</h3>
+                                        <p class="learning-meta">
+                                            <span class="skill-level">{{ item.skill_size|capitalize }} Skill</span>
+                                            <span class="learning-meta-item">👨‍🏫 {{ item.teacher_name }}</span>
+                                            <span class="learning-meta-item">📚 {{ item.total_lessons }} lessons</span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- شريط التقدم -->
+                                <div class="progress-row">
+                                    <div class="progress-bar-track">
+                                        <div class="progress-bar-fill" style="width: {{ item.progress | int }}%;"></div>
+                                    </div>
+                                    <span class="progress-label">
+                                        {{ item.done_lessons }} / {{ item.total_lessons }} &middot; {{ item.progress }}%
+                                    </span>
+                                </div>
+
+                                <!-- الأزرار -->
+                                <div class="learning-item-actions">
+                                    <a href="{{ url_for('skill_learning', skill_id=item.skill_id) }}"
+                                       class="classroom-btn">
+                                        ▶ Open Course
+                                    </a>
+                                    <a href="{{ url_for('skill_details', skill_id=item.skill_id) }}"
+                                       class="secondary-btn">
+                                        View Details
+                                    </a>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="empty-state">
+                            <div class="empty-icon">📥</div>
+                            <h3>You are not enrolled in any course yet</h3>
+                            <p>Explore skills from the community to start learning.</p>
+                            <a href="{{ url_for('home') }}">Explore Skills</a>
+                        </div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </main>
+
+        <!-- ============= الجانب الأيسر: المهارات المكتملة ============= -->
+        <aside class="learning-sidebar">
+            <div class="learning-card">
+                <div class="learning-card-header">
+                    <h2>🏆 Completed</h2>
+                    <span class="count-badge green-badge">{{ completed|length }}</span>
+                </div>
+
+                {% if completed %}
+                    <ul class="completed-list">
+                        {% for item in completed %}
+                        <li class="completed-item">
+                            <div class="completed-main">
+                                <strong>{{ item.skill_name }}</strong>
+                                <small>
+                                    Completed on {{ item.completed_at[:10] }}
+                                </small>
+                            </div>
+
+                            <div class="completed-actions">
+                                {% if item.certificate_id %}
+                                    <a href="{{ url_for('certificate', certificate_id=item.certificate_id) }}"
+                                       class="classroom-btn small">
+                                        🖨 Print Certificate
+                                    </a>
+                                {% else %}
+                                    <span class="muted-text">No certificate</span>
+                                {% endif %}
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="empty-state small">
+                        <div class="empty-icon">🏆</div>
+                        <p>No completed skills yet.</p>
+                        <small>Finish a course to earn your first certificate.</small>
+                    </div>
+                {% endif %}
+            </div>
+        </aside>
+
+    </div>
+</section>
+
+
+{% endblock %}

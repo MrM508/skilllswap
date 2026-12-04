@@ -1,0 +1,57 @@
+{% extends "base.html" %}{% block robots %}noindex,nofollow{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/final_exam.css') }}">{% endblock %}
+{% block title %}Final Exam - {{ skill['skill_name'] }}{% endblock %}{% block content %}
+
+
+<section class="exam-wrap">
+    <a href="{{ url_for('skill_learning',skill_id=skill['id']) }}">← Back to lessons</a>
+    <h1>Final exam: {{ skill['skill_name'] }}</h1>
+    
+    {% if limit_reached %}
+        <div class="exam-card">
+            <h2>Daily attempt limit reached</h2>
+            <p>You have used {{ used }} of {{ limit }} attempts today. Please try again tomorrow.</p>
+        </div>
+    {% else %}
+        
+        <!-- شاشة البداية -->
+        <div id="final-intro" class="exam-card">
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 4rem; margin-bottom: 15px;">🎓</div>
+                <h2>Final Assessment</h2>
+                <p style="color: #666; margin-bottom: 20px;">You must pass this exam to receive your certificate.</p>
+                
+                <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; flex-wrap: wrap;">
+                    <div><strong>10 Questions</strong><br><small>Mix of MCQ & T/F</small></div>
+                    <div><strong>80% to Pass</strong><br><small>Score 80 or above</small></div>
+                    <div><strong>Attempt {{ used+1 }} of {{ limit }}</strong><br><small>Today</small></div>
+                </div>
+
+                <button id="start-final-btn" class="exam-btn" style="font-size: 1.1rem; padding: 15px 40px;">
+                    ▶ Start Final Exam
+                </button>
+            </div>
+        </div>
+
+        <!-- الفورم (مخفي) -->
+        <form id="final-form" class="exam-card" style="display: none;" data-submit-url="{{ url_for('submit_final_exam', skill_id=skill['id']) }}">
+            <input type="hidden" id="exam-token" value="{{ token }}">
+            {% for q in questions %}
+                <div class="exam-q">
+                    <strong>{{ loop.index }}. {{ q.text }}</strong>
+                    {% for option in q.options %}
+                        <label><input type="radio" name="q{{ q.id }}" value="{{ option.id }}" required> {{ option.text }}</label>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button class="exam-btn">Submit final exam</button>
+            <p id="result"></p>
+        </form>
+
+        <script src="{{ url_for('static', filename='js/pages/final_exam.js') }}" defer></script>
+
+    {% endif %}
+</section>
+
+
+{% endblock %}

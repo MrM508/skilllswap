@@ -1,0 +1,266 @@
+/* الحاوية الرئيسية */
+
+.community-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+        .community-layout { grid-template-columns: 1fr; }
+        .sidebar-widget { order: -1; } /* نقل القائمة الجانبية للأعلى في الشاشات الصغيرة */
+    }
+
+/* بطاقات المنشورات */
+
+.feed-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #eae8f3;
+  box-shadow: 0 4px 15px rgba(30,27,75,.04);
+  margin-bottom: 25px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.feed-card:hover {
+  transform: translateY(-2px);
+}
+
+/* تمييز منشورات الأسئلة */
+
+.question-post {
+  background: #fffdf5;
+  border: 2px solid #f5a623;
+}
+
+/* رأس المنشور */
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 10px;
+}
+
+.post-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #efedff;
+  color: #6558d3;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.post-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-meta strong {
+  display: block;
+  color: #1e1b4b;
+  font-size: 1rem;
+}
+
+.post-meta a {
+  color: #888;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+/* محتوى المنشور */
+
+.post-content {
+  padding: 0 20px 15px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+  white-space: pre-wrap;
+}
+
+.post-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+/* إحصائيات وأزرار التفاعل */
+
+.post-stats {
+  padding: 10px 20px;
+  border-top: 1px solid #f0eef6;
+  border-bottom: 1px solid #f0eef6;
+  display: flex;
+  gap: 15px;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.post-interactions {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+}
+
+.interaction-btn {
+  background: none;
+  border: none;
+  padding: 10px;
+  font-weight: 700;
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.interaction-btn:hover {
+  background: #f8f9ff;
+}
+
+.interaction-btn.liked {
+  color: #d93025;
+}
+
+/* التعليقات */
+
+.comments-section {
+  padding: 15px 20px;
+  background: #faf9ff;
+  border-top: 1px solid #eee;
+}
+
+.comment {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.comment-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e2deff;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #5145bd;
+  flex-shrink: 0;
+}
+
+.comment-body {
+  background: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  flex: 1;
+  border: 1px solid #eae8f3;
+  position: relative;
+}
+
+.comment-body strong {
+  color: #1e1b4b;
+  display: block;
+  margin-bottom: 3px;
+  font-size: 0.85rem;
+}
+
+/* تمييز الإجابة المقبولة */
+
+.accepted-answer {
+  border: 2px solid #25845c;
+  background: #eefbf4;
+}
+
+.accepted-badge {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  background: #25845c;
+  color: white;
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+/* القائمة الجانبية */
+
+.sidebar-widget {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #eae8f3;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(30,27,75,.04);
+}
+
+.sidebar-widget h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: #1e1b4b;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.filter-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.filter-list li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  color: #555;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 5px;
+  transition: 0.2s;
+}
+
+.filter-list li a:hover, .filter-list li a.active {
+  background: #efedff;
+  color: #6558d3;
+}
+
+/* مربع إنشاء منشور */
+
+.create-post-box textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  font: inherit;
+  min-height: 60px;
+  font-size: 1.05rem;
+  background: transparent;
+}
+
+.post-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+  margin-top: 10px;
+}

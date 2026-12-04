@@ -1,0 +1,437 @@
+/* ============ تخطيط الصفحة: عمودان ============ */
+
+.learn-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 1350px;
+  margin: 30px auto;
+  padding: 0 4%;
+}
+
+@media (max-width: 950px) {
+    .learn-layout { grid-template-columns: 1fr; }
+}
+
+/* ============ الشريط العلوي المصغّر ============ */
+
+.learn-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  max-width: 1350px;
+  margin: 20px auto 0;
+  padding: 0 4%;
+}
+
+.learn-topbar a {
+  color: #6558d3;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.learn-topbar a:hover {
+  text-decoration: underline;
+}
+
+.learn-balance {
+  padding: 9px 16px;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #25215f, #6558d3);
+  color: #fff;
+  font-weight: 800;
+  font-size: .9rem;
+  white-space: nowrap;
+}
+
+/* ============ خريطة الدروس (الجانب الأيسر) ============ */
+
+.curriculum-map {
+  background: #fff;
+  border: 1px solid #eae8f3;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 5px 18px rgba(30,27,75,.05);
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.curriculum-map h3 {
+  margin: 0 0 4px;
+  color: #25234f;
+  font-size: 1.1rem;
+}
+
+.curriculum-map .map-meta {
+  color: #88869a;
+  font-size: .82rem;
+  margin-bottom: 15px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.map-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.map-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border: 1px solid #efedf8;
+  border-radius: 12px;
+  background: #faf9ff;
+  cursor: pointer;
+  transition: .2s ease;
+  position: relative;
+}
+
+.map-item:hover {
+  border-color: #c9c2ff;
+  background: #f3f0ff;
+  transform: translateX(3px);
+}
+
+.map-item.is-current {
+  background: #ece9ff;
+  border-color: #6558d3;
+  box-shadow: 0 3px 10px rgba(101,88,211,.18);
+}
+
+.map-item.is-locked {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.map-item.is-completed {
+  background: #eefbf4;
+  border-color: #a8e6c3;
+}
+
+.map-item-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #eae7ff;
+  color: #6558d3;
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.map-item.is-completed .map-item-icon {
+  background: #d4f4e2;
+  color: #25845c;
+}
+
+.map-item.is-locked .map-item-icon {
+  background: #eee;
+  color: #bbb;
+}
+
+.map-item-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.map-item-body .map-type {
+  display: block;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #8a80dc;
+  margin-bottom: 2px;
+}
+
+.map-item.is-completed .map-item-body .map-type {
+  color: #25845c;
+}
+
+.map-item-body strong {
+  display: block;
+  font-size: .86rem;
+  color: #292650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.map-item-body small {
+  display: block;
+  color: #9993c9;
+  font-size: .72rem;
+  margin-top: 2px;
+}
+
+.map-item-status {
+  flex: 0 0 auto;
+  font-size: 1rem;
+}
+
+/* ============ لوحة الدرس الحالي (الجانب الأيمن) ============ */
+
+.lesson-panel {
+  background: #fff;
+  border: 1px solid #eae8f3;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 5px 18px rgba(30,27,75,.06);
+}
+
+.lesson-header .lesson-eyebrow {
+  display: block;
+  color: #6558d3;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 8px;
+}
+
+.lesson-header h1 {
+  color: #25234f;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.lesson-header .lesson-chapter {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 30px;
+  background: #efedff;
+  color: #6558d3;
+  font-size: .78rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.lesson-explanation {
+  color: #66657a;
+  line-height: 1.9;
+  white-space: pre-line;
+  margin: 0 0 22px;
+}
+
+/* نقاط أساسية */
+
+.kp-title {
+  color: #25234f;
+  font-size: 1.05rem;
+  margin: 0 0 4px;
+}
+
+.kp-hint {
+  color: #88869a;
+  font-size: .82rem;
+  margin: 0 0 14px;
+}
+
+.kp-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kp-item {
+  border: 1px solid #efedf8;
+  border-radius: 13px;
+  padding: 12px 14px;
+  background: #faf9ff;
+  transition: .2s ease;
+}
+
+.kp-item.is-checked {
+  background: #eefbf4;
+  border-color: #a8e6c3;
+}
+
+.kp-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.kp-main input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  margin-top: 2px;
+  accent-color: #25845c;
+  cursor: pointer;
+}
+
+.kp-main label {
+  cursor: pointer;
+  color: #33314d;
+  font-size: .92rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.kp-note-toggle {
+  border: none;
+  background: none;
+  color: #6558d3;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 0 0;
+  margin-top: 6px;
+  display: inline-block;
+}
+
+.kp-note-toggle:hover {
+  text-decoration: underline;
+}
+
+.kp-note {
+  margin-top: 10px;
+}
+
+.kp-note textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 60px;
+  padding: 10px 12px;
+  border: 1px solid #ddd9f0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: .85rem;
+  resize: vertical;
+  outline: none;
+  background: #fff;
+}
+
+.kp-note textarea:focus {
+  border-color: #6558d3;
+  box-shadow: 0 0 0 3px rgba(101,88,211,.12);
+}
+
+.kp-note .save-note {
+  margin-top: 6px;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #6558d3;
+  color: #fff;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kp-note .save-note:hover {
+  background: #5145bd;
+}
+
+/* أزرار الإجراءات */
+
+.lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  margin-top: 10px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 11px;
+  font: inherit;
+  font-weight: 700;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: .2s ease;
+  text-decoration: none;
+}
+
+.action-btn.primary {
+  background: #5e4dcd;
+  color: #fff;
+}
+
+.action-btn.primary:hover:not(:disabled) {
+  background: #4033a9;
+  transform: translateY(-2px);
+}
+
+.action-btn.primary:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.action-btn.chat {
+  background: #efedff;
+  color: #5145bd;
+}
+
+.action-btn.chat:hover {
+  background: #e2deff;
+  transform: translateY(-2px);
+}
+
+.action-btn.completed {
+  background: #eefbf4;
+  color: #25845c;
+  cursor: default;
+}
+
+.lesson-actions .hint {
+  flex-basis: 100%;
+  color: #88869a;
+  font-size: .8rem;
+  margin: 0;
+}
+
+/* دروس مكتملة/مقفلة */
+
+.lesson-panel.is-completed .lesson-header h1::after {
+  content: " ✅";
+}
+
+.lesson-panel.is-locked .lesson-explanation,
+.lesson-panel.is-locked .kp-list {
+  opacity: .55;
+  pointer-events: none;
+}
+
+.locked-banner {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fff6dc;
+  border: 1px solid #f4d989;
+  color: #8a6412;
+  font-size: .88rem;
+  font-weight: 700;
+  margin: 16px 0;
+}
+
+.completed-banner {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #eefbf4;
+  border: 1px solid #a8e6c3;
+  color: #1f6b46;
+  font-size: .88rem;
+  font-weight: 700;
+  margin: 16px 0;
+}

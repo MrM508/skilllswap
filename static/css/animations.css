@@ -1,0 +1,79 @@
+/* =========================================================
+   Motion layer. Everything here is disabled for users who
+   prefer reduced motion (see the media query at the bottom).
+   ========================================================= */
+
+/* ---- page entrance ---- */
+@keyframes fade-up   { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes toast-in  { from { opacity: 0; transform: translateX(24px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { to   { opacity: 0; transform: translateX(24px) scale(.97); } }
+@keyframes pop       { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes shimmer   { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes float     { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes pulse-dot { 0% { box-shadow: 0 0 0 0 rgba(255,107,91,.55); } 100% { box-shadow: 0 0 0 10px rgba(255,107,91,0); } }
+
+main.container > * { animation: fade-up .45s ease both; }
+.site-footer { animation: fade-in .6s ease both; }
+
+/* ---- scroll reveal (class added by core.js) ---- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; transition-delay: var(--reveal-delay, 0ms); }
+.reveal.in-view { opacity: 1; transform: none; }
+
+/* ---- flash toasts ---- */
+.flash-toast { animation: toast-in .35s cubic-bezier(.2,.8,.2,1) both; }
+.flash-toast.is-leaving { animation: toast-out .25s ease forwards; }
+
+/* ---- interactive feedback ---- */
+.recommended-card, .quick-card, .feed-card, .history-card, .learning-item, .manage-skill-card, .dash-nav-card {
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease;
+}
+.recommended-card:hover, .quick-card:hover, .dash-nav-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(30,27,75,.12); }
+.recommended-card .skill-card-arrow, .quick-card .quick-arrow, .dash-nav-card .dash-nav-arrow { transition: transform .25s ease; }
+.recommended-card:hover .skill-card-arrow { transform: translate(3px, -3px); }
+.quick-card:hover .quick-arrow, .dash-nav-card:hover .dash-nav-arrow { transform: translateX(4px); }
+
+button, .btn-primary, .classroom-btn, .secondary-btn, .dash-create-btn, .home-create-btn, .enroll-button {
+    transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+}
+button:not(:disabled):active, .btn-primary:active, .classroom-btn:active, .enroll-button:active { transform: translateY(1px) scale(.98); }
+button:disabled { opacity: .6; cursor: progress; }
+
+input, textarea, select { transition: border-color .2s ease, box-shadow .2s ease; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { box-shadow: 0 0 0 3px rgba(109,93,252,.18); }
+:focus-visible { outline: 2px solid var(--color-accent, #6d5dfc); outline-offset: 2px; }
+
+/* ---- navigation ---- */
+nav a { position: relative; }
+nav .nav-linner > a:not(.brand):not(#imp-btn)::after {
+    content: ""; position: absolute; inset-inline: 10px; bottom: 2px; height: 2px; border-radius: 2px;
+    background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+}
+nav .nav-linner > a:not(.brand):not(#imp-btn):hover::after { transform: scaleX(1); }
+.nav-badge { animation: pop .4s ease both; }
+.nav-badge:not(:empty) { animation: pop .4s ease both, pulse-dot 1.8s ease-out 1s 3; }
+
+/* ---- progress & chat ---- */
+.progress-bar-fill { transition: width .8s cubic-bezier(.2,.8,.2,1); }
+.cr-msg-wrap { animation: pop .25s ease both; transform-origin: bottom; }
+.gh-day { transition: transform .15s ease; }
+.gh-day:hover { transform: scale(1.35); }
+.streak-fire { display: inline-block; animation: float 2.4s ease-in-out infinite; }
+.empty-icon { display: inline-block; animation: float 3.2s ease-in-out infinite; }
+.profile-avatar, .teacher-avatar { transition: transform .3s ease; }
+.profile-avatar:hover, .teacher-avatar:hover { transform: scale(1.05) rotate(-2deg); }
+
+/* ---- skeleton helper ---- */
+.skeleton { background: linear-gradient(90deg, #eceaf8 25%, #f6f5fc 50%, #eceaf8 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 8px; }
+
+/* ---- misc components added with the new features ---- */
+.verify-banner { background: #fff6dc; color: #8a5a00; border-bottom: 1px solid #ffd86b; text-align: center; padding: 10px 16px; font-size: .9rem; animation: fade-in .4s ease both; }
+.verify-link { color: #8a5a00; font-weight: 700; text-decoration: underline; }
+.forgot-link { margin: 6px 0 14px; font-size: .85rem; text-align: end; }
+.lang-toggle { font-weight: 700; }
+
+/* ---- respect user preference ---- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+}

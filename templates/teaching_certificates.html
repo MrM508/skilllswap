@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block title %}My Teaching Certificates - SkillSwap{% endblock %}
+{% block content %}
+
+<section class="manage-page">
+    <div class="manage-header">
+        <div>
+            <span class="home-eyebrow">ACHIEVEMENTS</span>
+            <h1>🏅 Teaching Certificates</h1>
+            <p>Each certificate proves you successfully taught a learner to completion.</p>
+        </div>
+        <a href="{{ url_for('my_taught_skills') }}" class="dash-create-btn">← Back to My Skills</a>
+    </div>
+
+    {% if certificates %}
+        <div class="manage-list">
+            {% for cert in certificates %}
+            <div class="manage-skill-card">
+                <div class="manage-skill-header" style="background: linear-gradient(120deg, #eefbf4, #d4f4e2);">
+                    <div>
+                        <h2>🎓 {{ cert.skill_name }}</h2>
+                        <span class="skill-level" style="background:#d4f4e2; color:#25845c;">
+                            Teaching Certificate
+                        </span>
+                    </div>
+                    <a href="{{ url_for('teaching_certificate', cert_id=cert.id) }}" 
+                       class="classroom-btn" style="background:#25845c;">
+                        🖨 View & Print
+                    </a>
+                </div>
+                <div style="padding: 20px 25px;">
+                    <p style="margin: 0 0 10px; color: #555;">
+                        You successfully guided <strong>{{ cert.learner_name }}</strong> 
+                        to complete the learning path of <strong>{{ cert.skill_name }}</strong>.
+                    </p>
+                    <div style="display: flex; justify-content: space-between; 
+                                font-size: .85rem; color: #777; 
+                                border-top: 1px solid #eee; padding-top: 12px;">
+                        <span>Issued: {{ cert.issued_at[:10] }}</span>
+                        <span style="font-family: monospace; color: #25845c; font-weight: 700;">
+                            {{ cert.certificate_code }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-skills">
+            <div class="empty-icon">🏅</div>
+            <h3>No teaching certificates yet</h3>
+            <p>When a student completes your skill and earns their certificate, 
+               you'll automatically receive a teaching certificate here.</p>
+            <a href="{{ url_for('my_taught_skills') }}">Manage My Skills</a>
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}

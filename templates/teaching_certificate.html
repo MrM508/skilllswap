@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/teaching_certificate.css') }}">{% endblock %}
+{% block title %}Teaching Certificate - SkillSwap{% endblock %}
+{% block content %}
+
+
+
+<div class="cert-wrap">
+    <div class="certificate">
+        <div class="cert-inner">
+            <div class="cert-mark">🏅 SKILLSWAP TEACHING AWARD</div>
+            <h1>Certificate of Teaching</h1>
+            <p class="cert-subtitle">This certificate is proudly presented to</p>
+            <div class="cert-name">{{ certificate.teacher_name }}</div>
+            <p class="cert-subtitle">for successfully teaching and mentoring</p>
+            <h2 class="cert-skill">{{ certificate.learner_name }}</h2>
+            <p class="cert-learner">to complete the full learning path of</p>
+            <h2 class="cert-skill">"{{ certificate.skill_name }}"</h2>
+
+            <div class="cert-signatures">
+                <div class="cert-signature">
+                    <div class="cert-signature-line"></div>
+                    <p class="cert-signature-name">SkillSwap Founder</p>
+                    <p class="cert-signature-role">Founder &amp; CEO</p>
+                </div>
+                <div class="cert-signature">
+                    <div class="cert-signature-line"></div>
+                    <p class="cert-signature-name">Verified by SkillSwap</p>
+                    <p class="cert-signature-role">Platform Verification</p>
+                </div>
+            </div>
+
+            <div class="cert-footer">
+                <span>Issued on {{ certificate.issued_at[:10] }}</span>
+                <span class="cert-code">ID: {{ certificate.certificate_code }}</span>
+            </div>
+        </div>
+    </div>
+    <button class="cert-print-btn" data-print>🖨️ Print Certificate</button>
+</div>
+
+{% endblock %}

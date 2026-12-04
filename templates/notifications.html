@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block title %}Notifications - SkillSwap{% endblock %}
+{% block content %}
+<section class="history-page">
+    <div class="history-header" style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap;">
+        <div>
+            <span class="home-eyebrow">INBOX</span>
+            <h1>Notifications</h1>
+            <p>Messages from the SkillSwap team and your activity.</p>
+        </div>
+        {% if unread_notifications %}
+        <form method="POST" action="{{ url_for('notifications') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn-primary" style="padding:10px 18px; border-radius:8px;">Mark all as read</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <div class="history-timeline">
+    {% for n in items %}
+        <div class="history-card" style="{% if not n.is_read %}border-color:#c9c2ff; background:#faf9ff;{% endif %}">
+            <div class="history-content">
+                <h3>{{ n.title }}</h3>
+                <p style="margin:0 0 6px; color:#444;">{{ n.content }}</p>
+                <span class="history-date">{{ n.created_at[:16] }}</span>
+            </div>
+        </div>
+    {% else %}
+        <div class="empty-skills">
+            <div class="empty-icon">🔔</div>
+            <h3>No notifications</h3>
+            <p>Warnings, rewards and replies will appear here.</p>
+        </div>
+    {% endfor %}
+    </div>
+</section>
+{% endblock %}

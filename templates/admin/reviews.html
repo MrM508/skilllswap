@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+{% block title %}Content Reviews{% endblock %}
+{% block content %}
+<h1>Content Review Queue</h1>
+{% if reviews %}
+<table class="admin-table">
+  <thead><tr><th>Type</th><th>Content</th><th>Submitted by</th><th>Reason</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for r in reviews %}
+    <tr>
+      <td><code>{{ r.content_type }}</code></td>
+      <td>#{{ r.content_id }}<br><small>{{ r.preview or "(deleted)" }}</small></td>
+      <td>{{ r.submitter_name }}</td>
+      <td>{{ r.notes or '—' }}</td>
+      <td class="actions-cell">
+        <form method="POST" action="{{ url_for('admin_bp.reviews_decide', review_id=r.id, decision='approve') }}" style="display:inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="btn-primary sm">Approve</button>
+        </form>
+        <form method="POST" action="{{ url_for('admin_bp.reviews_decide', review_id=r.id, decision='reject') }}" style="display:inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="btn-danger sm">Reject</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No pending reviews. 🎉</p>
+{% endif %}
+{% endblock %}

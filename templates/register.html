@@ -1,0 +1,150 @@
+
+{% extends "base.html" %}
+
+{% block title %}SkillSwap - Register{% endblock %}
+
+{% block robots %}noindex,follow{% endblock %}
+{% block content %}
+
+<div class="login-con">
+
+    <div class="left">
+
+        <a href="{{ url_for('landing') }}"
+           class="brand"
+           style="color: aliceblue;">
+
+            SkillSwap
+
+        </a>
+
+        <h1>Join SkillSwap</h1>
+
+        <p>Share your skills and learn something new.</p>
+
+    </div>
+
+
+    <div class="form-card form-card-2">
+
+        <h2>Create Account</h2>
+
+        <form method="POST"
+              action="{{ url_for('register') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label class="label-input" for="register-full_name">
+                Full Name
+            </label>
+
+            <input id="register-full_name"
+                class="input"
+                type="text"
+                name="full_name"
+                autocomplete="name"
+                required
+            >
+
+            <label class="label-input" for="register-username">Username</label>
+
+            <input id="register-username"
+                class="input"
+                type="text"
+                name="username"
+                placeholder="e.g. mouhsin_dev"
+                minlength="3"
+                maxlength="20"
+                pattern="[a-zA-Z0-9_]+"
+                autocomplete="username"
+                required
+            >
+
+            <small>Use letters, numbers and underscores only.</small>          
+
+            <label class="label-input" for="register-email">
+                Email
+            </label>
+
+            <input id="register-email"
+                class="input"
+                type="email"
+                name="email"
+                autocomplete="email"
+                required
+            >
+
+
+            <label class="label-input" for="register-password">
+                Password
+            </label>
+
+            <input id="register-password"
+                class="input"
+                type="password"
+                name="password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+
+            <label class="label-input" for="register-confirm_password">
+                Confirm Password
+            </label>
+
+            <input id="register-confirm_password"
+                class="input"
+                type="password"
+                name="confirm_password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="btn-primary login-btn">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+
+        <div class="google-section">
+
+            <div class="google-divider">
+                <span>OR</span>
+            </div>
+
+              <div id="googleButton"
+                  data-login-url="{{ url_for('google_login') }}"
+                  data-client-id="{{ config.get('GOOGLE_CLIENT_ID', '') | e }}"></div>
+
+            <p id="googleError"
+               class="google-error"></p>
+
+        </div>
+
+
+        <p class="form-footer">
+
+            Already have an account?
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="{{ url_for('static', filename='js/google_auth.js') }}" defer></script>
+
+{% endblock %}

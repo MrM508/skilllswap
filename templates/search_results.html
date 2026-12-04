@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/search_results.css') }}">{% endblock %}
+{% block title %}Search Results - SkillSwap{% endblock %}
+
+{% block content %}
+<section class="home-page" id="search-results-page">
+    
+    <!-- شريط البحث -->
+    <form class="home-search" method="GET" action="{{ url_for('search_results') }}" id="search-form">
+        <span class="search-symbol">⌕</span>
+        <input aria-label="Search for a skill..." type="search" name="q" value="{{ query }}" placeholder="Search for a skill...">
+        <!-- نحتفظ بقيم الفلاتر الحالية عند البحث من جديد -->
+        <input type="hidden" name="size" id="hidden-size" value="{{ size_filter }}">
+        <input type="hidden" name="lessons" id="hidden-lessons" value="{{ lesson_filter }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- شريط الفلاتر -->
+    <div class="filters-bar">
+        <div class="filter-group">
+            <label for="size-filter">Skill Size:</label>
+            <select id="size-filter">
+                <option value="">All Sizes</option>
+                <option value="full" {% if size_filter == 'full' %}selected{% endif %}>Full Skill</option>
+                <option value="half" {% if size_filter == 'half' %}selected{% endif %}>Half Skill</option>
+                <option value="part" {% if size_filter == 'part' %}selected{% endif %}>Part of Skill</option>
+            </select>
+        </div>
+        
+        <div class="filter-group">
+            <label for="lessons-filter">Lessons:</label>
+            <select id="lessons-filter">
+                <option value="">Any Number</option>
+                <option value="1" {% if lesson_filter == '1' %}selected{% endif %}>1 - 5 Lessons</option>
+                <option value="2" {% if lesson_filter == '2' %}selected{% endif %}>6 - 10 Lessons</option>
+                <option value="3" {% if lesson_filter == '3' %}selected{% endif %}>11+ Lessons</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="section-heading recommended-heading" style="margin-top: 30px;">
+        <div>
+            <h2>Search Results</h2>
+            <p>Showing results for "{{ query if query else 'All Skills' }}"</p>
+        </div>
+        <span class="skills-count" id="results-count">{{ total }} Results</span>
+    </div>
+
+    <!-- شبكة النتائج -->
+    <div class="recommended-grid" id="results-grid" data-page="{{ current_page or 1 }}" data-has-more="{{ 'true' if has_more else 'false' }}">
+        {% if skills %}
+            {% for r in skills %}
+                <!-- تصميم الكارت (نفس تصميم الصفحة الرئيسية) -->
+                <a href="{{ url_for('skill_details', skill_id=r['id']) }}" class="recommended-card">
+                    <div class="skill-card-top">
+                        <span class="skill-level">{{ r['skill_size']|capitalize }}</span>
+                        <span class="skill-card-arrow">↗</span>
+                    </div>
+                    <div class="skill-card-icon">✦</div>
+                    <h3>{{ r['skill_name'] }}</h3>
+
+                    <p class="skill-description">
+                        {{ r['description'] or 'Discover this skill and explore its learning path.' }}
+                    </p>
+
+                    <!-- عرض الكلمات المفتاحية -->
+                    {% if r['keywords'] %}
+                    <div class="skill-keywords">
+                        {% for keyword in r['keywords'].split(',') %}
+                            {% if keyword.strip() %}
+                                <span class="keyword-tag">{{ keyword.strip() }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <div class="skill-card-footer">
+                        <div class="skill-owner">
+                            <span class="owner-avatar">{{ r['full_name'][0]|upper }}</span>
+                            <span>
+                                <small>TEACHER</small>
+                                <strong>{{ r['full_name'] }}</strong>
+                            </span>
+                        </div>
+                        
+                        <span class="view-skill">{{ r['lessons_count'] }} Lessons →</span>
+                    </div>
+                </a>
+            {% endfor %}
+        {% else %}
+            <div class="empty-skills" style="grid-column: 1 / -1;">
+                <div class="empty-icon">⌕</div>
+                <h3>No skills found</h3>
+                <p>Try adjusting your search or filters.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- مؤشر التحميل -->
+    {% if has_more %}
+        <div id="loading-trigger" style="text-align: center; padding: 40px; color: var(--color-muted);">
+            Loading more skills...
+        </div>
+    {% else %}
+        <div id="loading-trigger" style="text-align: center; padding: 40px; color: var(--color-muted);">
+            No more results to show.
+        </div>
+    {% endif %}
+</section>
+
+
+
+<script src="{{ url_for('static', filename='js/pages/search_results.js') }}" defer></script>
+{% endblock %}

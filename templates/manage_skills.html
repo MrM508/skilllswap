@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block robots %}noindex,nofollow{% endblock %}
+{% block title %}SkillSwap - Manage Taught Skills{% endblock %}
+
+{% block content %}
+<section class="manage-page">
+    
+    <!-- الترحيب -->
+        <div class="manage-header">
+            <div>
+                <span class="home-eyebrow">TEACHING DASHBOARD</span>
+                <h1>Manage Taught Skills</h1>
+                <p>View your students, enter classrooms, and track progress.</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="{{ url_for('my_teaching_certificates') }}" class="dash-create-btn" 
+                style="background: #25845c;">
+                    🏅 Teaching Certificates
+                </a>
+                <a href="{{ url_for('create_skill_page') }}" class="dash-create-btn">＋ Create New Skill</a>
+            </div>
+        </div>
+
+    {% if skills %}
+        <div class="manage-list">
+            {% for skill in skills %}
+            <div class="manage-skill-card">
+                
+                <!-- رأس البطاقة -->
+                <div class="manage-skill-header">
+                    <div>
+                        <h2>{{ skill.skill_name }}</h2>
+                        <span class="skill-level">{{ skill.skill_size|capitalize }} Skill</span>
+                    </div>
+                    <div class="manage-skill-footer">
+                        <span>Total Enrolled: {{ (skill.current_students|length) + (skill.graduated_students|length) }}</span>
+                        <span>🏅 {{ skill.graduated_students|length }} teaching certificates earned</span>
+                        <a href="{{ url_for('skill_details', skill_id=skill.id) }}">View Skill Page →</a>
+                    </div>
+                    <!-- زر دخول الفصل الخاص بهذه المهارة -->
+                    <a href="{{ url_for('classroom', skill_id=skill.id) }}" class="classroom-btn">
+                        💬 Enter Classroom
+                    </a>
+                </div>
+
+                <div class="manage-skill-body">
+                    <!-- الطلاب الحاليون (لم يكملوا) -->
+                    <div class="students-column">
+                        <h3 class="students-title">
+                            Current Students 
+                            <span class="count-badge">{{ skill.current_students|length }}</span>
+                        </h3>
+                        {% if skill.current_students %}
+                            <ul class="student-list">
+                                {% for student in skill.current_students %}
+                                <li class="student-item">
+                                    <div class="student-avatar">{{ student.full_name[0]|upper }}</div>
+                                    <div class="student-info">
+                                        <strong>{{ student.full_name }}</strong>
+                                        <small>@{{ student.username }}</small>
+                                    </div>
+                                    <span class="status-dot learning-dot" title="Still learning"></span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="empty-text">No active students yet.</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- الطلاب المتخرجون (أكملوا) -->
+                    <div class="students-column">
+                        <h3 class="students-title">
+                            Graduated Students
+                            <span class="count-badge green-badge">{{ skill.graduated_students|length }}</span>
+                        </h3>
+                        {% if skill.graduated_students %}
+                            <ul class="student-list">
+                                {% for student in skill.graduated_students %}
+                                <li class="student-item">
+                                    <div class="student-avatar grad-avatar">{{ student.full_name[0]|upper }}</div>
+                                    <div class="student-info">
+                                        <strong>{{ student.full_name }}</strong>
+                                        <small>@{{ student.username }}</small>
+                                    </div>
+                                    <span class="status-dot passed-dot" title="Graduated">🎓</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="empty-text">No students have graduated yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- ✅ قسم التقييمات والتعليقات -->
+                <div style="margin-top: 20px; border-top: 1px solid #ddd; padding-top: 15px;">
+                    <details>
+                        <summary style="cursor: pointer; font-weight: bold; font-size: 1.1rem; color: var(--color-primary); display: flex; align-items: center; gap: 10px;">
+                            <span>⭐ Ratings & Reviews</span>
+                            <span style="background: #f5a623; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.9rem;">
+                                {{ "%.1f"|format(skill.avg_rating.avg) if skill.avg_rating.avg else "0.0" }} ({{ skill.avg_rating.count }})
+                            </span>
+                        </summary>
+                        
+                        <div style="margin-top: 15px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
+                            {% if skill.reviews %}
+                                {% for review in skill.reviews %}
+                                <div style="display: flex; gap: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
+                                    <img src="{{ url_for('static', filename=review.profile_picture or 'default-avatar.png') }}" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                    <div>
+                                        <strong>{{ review.full_name }}</strong>
+                                        <span style="color: #f5a623; margin-left: 10px;">
+                                            {% for i in range(review.rating) %}⭐{% endfor %}
+                                        </span>
+                                        <div style="font-size: 0.85rem; color: #888; margin-top: 2px;">
+                                            {{ review.created_at[:10] }}
+                                        </div>
+                                        <p style="margin: 5px 0 0 0; color: #333;">{{ review.comment }}</p>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <p style="color: #666; text-align: center; margin: 0;">No reviews yet for this skill.</p>
+                            {% endif %}
+                        </div>
+                    </details>
+                </div>                
+
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-skills">
+            <div class="empty-icon">📤</div>
+            <h3>You haven't created any skills yet</h3>
+            <p>Share your knowledge with the community to start teaching.</p>
+            <a href="{{ url_for('create_skill_page') }}">Create Your First Skill</a>
+        </div>
+    {% endif %}
+
+</section>
+{% endblock %}

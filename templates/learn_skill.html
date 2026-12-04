@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+
+{% block robots %}noindex,nofollow{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/learn_skill.css') }}">{% endblock %}
+{% block title %}{{ skill['skill_name'] }} - Learning{% endblock %}
+
+{% block content %}
+
+{% set lesson_price = {'full': 11, 'half': 9, 'part': 3}.get(skill['skill_size'], 11) %}
+
+
+
+<!-- ============ الشريط العلوي ============ -->
+<div class="learn-topbar">
+    <a href="{{ url_for('skill_details', skill_id=skill['id']) }}">← Back to Skill Details</a>
+    <span class="learn-balance">⭐ Balance: <span id="balance">{{ balance }}</span> points</span>
+</div>
+
+<!-- ============ التخطيط العمودي ============ -->
+<div class="learn-layout" id="learn-layout"
+     data-skill-id="{{ skill['id'] }}"
+     data-lesson-price="{{ lesson_price }}"
+     data-current-key="{{ current_block.key if current_block else '' }}">
+
+    <!-- ================= الجانب الأيسر: خريطة الدروس ================= -->
+    <aside class="curriculum-map">
+        <h3>Course Map</h3>
+        <div class="map-meta">
+            {{ skill['skill_name'] }} · {{ blocks|length }} items
+        </div>
+        <ul class="map-list">
+            {% for block in blocks %}
+                {% set is_current = current_block and block.key == current_block.key %}
+                <li class="map-item
+                    {{ 'is-current' if is_current }}
+                    {{ 'is-locked' if block.locked and not block.completed }}
+                    {{ 'is-completed' if block.completed }}"
+                    data-key="{{ block.key }}"
+                    data-locked="{{ '1' if block.locked and not block.completed else '0' }}">
+
+                    <span class="map-item-icon">
+                        {% if block.type == 'lesson' %}
+                            {{ loop.index }}
+                        {% else %}
+                            📝
+                        {% endif %}
+                    </span>
+
+                    <div class="map-item-body">
+                        <span class="map-type">
+                            {% if block.type == 'lesson' %}
+                                LESSON
+                            {% else %}
+                                SHORT EXAM
+                            {% endif %}
+                        </span>
+                        <strong>{{ block.title }}</strong>
+                        {% if block.chapter %}
+                            <small>{{ block.chapter }}</small>
+                        {% endif %}
+                        {% if block.type == 'exam' %}
+                            <small>{{ block.questions|length }} questions</small>
+                        {% endif %}
+                    </div>
+
+                    <span class="map-item-status">
+                        {% if block.completed %}
+                            ✅
+                        {% elif block.locked %}
+                            🔒
+                        {% else %}
+                            ▸
+                        {% endif %}
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <div style="margin-top:18px;padding-top:16px;border-top:1px solid #eee">
+            <a href="{{ url_for('final_exam', skill_id=skill['id']) }}"
+               class="action-btn primary"
+               style="width:100%;justify-content:center;box-sizing:border-box">
+                🎓 Final Exam
+            </a>
+            <p style="color:#88869a;font-size:.72rem;line-height:1.6;margin:10px 0 0;text-align:center">
+                Complete all lessons and short exams first.
+            </p>
+        </div>
+    </aside>
+
+    <!-- ================= الجانب الأيمن: الدرس الحالي ================= -->
+    <main class="lesson-panel
+        {{ 'is-completed' if current_block and current_block.completed }}
+        {{ 'is-locked' if current_block and current_block.locked and not current_block.completed }}"
+        id="lesson-panel">
+
+        {% if current_block is none %}
+            <!-- لا يوجد محتوى بعد -->
+            <div class="lesson-header">
+                <span class="lesson-eyebrow">YOUR COURSE</span>
+                <h1>Welcome to {{ skill['skill_name'] }}</h1>
+            </div>
+            <p class="lesson-explanation">
+                This course does not have any lessons yet. Please check back later.
+            </p>
+
+        {% elif current_block.type == 'exam' %}
+            {% set history = exam_history.get(current_block.key, {}) %}
+            
+            <div class="lesson-header">
+                <span class="lesson-eyebrow">SHORT EXAM</span>
+                <h1>{{ current_block.title }}</h1>
+            </div>
+
+            {% if current_block.completed %}
+                <div class="completed-banner">✅ You have passed this exam.</div>
+                <p class="lesson-explanation">You have successfully passed this knowledge check.</p>
+            {% elif current_block.locked %}
+                <div class="locked-banner">🔒 Complete the previous content first.</div>
+            {% else %}
+                
+                <!-- ============================================== -->
+                <!-- واجهة البداية (Intro Page) -->
+                <!-- ============================================== -->
+                <div class="exam-intro-card" id="exam-intro-{{ current_block.key }}">
+                    <div class="exam-intro-top">
+                        <div class="exam-intro-icon">📝</div>
+                        <div>
+                            <h2>Knowledge Check</h2>
+                            <p>Test your understanding of the previous lessons.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="exam-intro-details">
+                        <div class="exam-detail-item">
+                            <span class="exam-detail-icon">❓</span>
+                            <div>
+                                <strong>{{ current_block.questions|length }} Questions</strong>
+                                <small>Multiple Choice & True/False</small>
+                            </div>
+                        </div>
+                        <div class="exam-detail-item">
+                            <span class="exam-detail-icon">🎯</span>
+                            <div>
+                                <strong>Passing Score: 80%</strong>
+                                <small>Score 80% or higher to pass</small>
+                            </div>
+                        </div>
+                        <div class="exam-detail-item">
+                            <span class="exam-detail-icon">♾️</span>
+                            <div>
+                                <strong>Unlimited Attempts</strong>
+                                <small>You can retake it as needed</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- سجل المحاولات السابقة (إذا وجد) -->
+                    {% if history %}
+                    <div style="background: #fff; border: 1px solid #eae8f3; border-radius: 12px; padding: 15px; margin-bottom: 20px;">
+                        <h4 style="margin: 0 0 10px; color: var(--color-primary); font-size: 0.95rem;">Your Previous Attempts</h4>
+                        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--color-muted);">
+                            <span>
+                                Last attempt: <strong>{{ history.last_attempt[:16] }}</strong>
+                            </span>
+                            {% if history.passed %}<span style="color: #25845c; font-weight: bold;">{% else %}<span style="color: #d93025; font-weight: bold;">{% endif %}
+                                Score: {{ history.score }}% {% if history.passed %}(Passed){% else %}(Failed){% endif %}
+                            </span>
+                            <span>Total attempts: {{ history.attempts }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <button class="action-btn primary start-exam-btn" 
+                            data-target="exam-box-{{ current_block.key }}"
+                            style="width: 100%; margin-top: 10px; justify-content: center; font-size: 1rem; padding: 15px;">
+                        {% if history and not history.passed %}
+                            🔄 Retake Assignment
+                        {% else %}
+                            ▶ Start Assignment
+                        {% endif %}
+                    </button>
+                </div>
+
+                <!-- ============================================== -->
+                <!-- صندوق الأسئلة (مخفي في البداية) -->
+                <!-- ============================================== -->
+                <div class="exam-box" id="exam-box-{{ current_block.key }}" style="display: none;" data-exam="{{ current_block.key }}">
+                    <div style="margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #edf0f5;">
+                        <span style="color: var(--color-accent); font-weight: bold; font-size: 0.85rem; letter-spacing: 1px;">GRADED ASSIGNMENT IN PROGRESS</span>
+                    </div>
+
+                    {% for q in current_block.questions %}
+                    {% set qi = loop.index0 %}
+                    <div style="padding:14px 0;border-bottom:1px solid #edf0f5">
+                        <strong>{{ loop.index }}. {{ q.text }}</strong>
+                        {% for opt in q.options %}
+                        <label style="display:block;padding:7px;cursor:pointer;margin-top: 4px;">
+                            <input type="radio" name="{{ current_block.key }}_q{{ qi }}"
+                                   value="{{ loop.index0 }}"> {{ opt }}
+                        </label>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                    
+                    <button class="action-btn primary exam-btn" data-exam="{{ current_block.key }}"
+                            style="margin-top:20px; width: 100%; justify-content: center;">Submit Assignment</button>
+                    <p class="exam-result" id="result-{{ current_block.key }}"
+                       style="font-weight:700;margin-top:15px;text-align:center;"></p>
+                </div>
+            {% endif %}
+        {% else %}
+            <!-- الدرس الحالي هو درس عادي -->
+            <div class="lesson-header">
+                <span class="lesson-eyebrow">LESSON</span>
+                <h1>{{ current_block.title }}</h1>
+                {% if current_block.chapter %}
+                    <span class="lesson-chapter">Chapter: {{ current_block.chapter }}</span>
+                {% endif %}
+            </div>
+
+            {% if current_block.completed %}
+                <div class="completed-banner">
+                    ✅ You have completed this lesson
+                    {% if current_block.points_paid %}
+                        (paid {{ current_block.points_paid }} points)
+                    {% endif %}
+                </div>
+            {% elif current_block.locked %}
+                <div class="locked-banner">🔒 Complete the previous content first.</div>
+            {% endif %}
+
+            <p class="lesson-explanation">{{ current_block.explanation }}</p>
+
+            {% if current_block.keyPoints %}
+                <h2 class="kp-title">Key Points</h2>
+                <p class="kp-hint">
+                    Check each point when you understand it. You can also write a note for each one.
+                </p>
+
+                <ul class="kp-list">
+                    {% for kp in current_block.keyPoints %}
+                        {% set ki = loop.index0 %}
+                        {% set saved = current_block.saved_points.get(ki, {}) %}
+                        <li class="kp-item {{ 'is-checked' if saved.get('checked') }}"
+                            data-kp-index="{{ ki }}">
+                            <div class="kp-main">
+                                <input type="checkbox" class="kp-check"
+                                       data-lesson="{{ current_block.key }}"
+                                       data-index="{{ ki }}"
+                                       {{ 'checked' if saved.get('checked') }}
+                                       {{ 'disabled' if current_block.locked or current_block.completed }}>
+                                <label>{{ kp }}</label>
+                            </div>
+                            <button type="button" class="kp-note-toggle" data-kp-toggle="{{ ki }}">
+                                {{ 'Hide note' if saved.get('note') else '＋ Add note' }}
+                            </button>
+                               <div class="kp-note" data-kp-note="{{ ki }}"
+                                   {% if not saved.get('note') %}hidden{% endif %}>
+                                <textarea aria-label="Write your note about this point..." data-kp-note-input="{{ ki }}"
+                                          placeholder="Write your note about this point...">{{ saved.get('note', '') }}</textarea>
+                                <button type="button" class="save-note" data-kp-save="{{ ki }}">
+                                    Save note
+                                </button>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <!-- أزرار الإجراءات -->
+            <div class="lesson-actions">
+                {% if not current_block.completed and not current_block.locked %}
+                    <button class="action-btn primary complete-btn"
+                            data-lesson="{{ current_block.key }}"
+                            data-total-kps="{{ current_block.keyPoints|length }}"
+                            disabled>
+                        ✔ Complete Lesson ({{ lesson_price }} points)
+                    </button>
+                    <p class="hint" id="complete-hint">
+                        Check all key points above to unlock this button.
+                    </p>
+                {% elif current_block.completed %}
+                    <span class="action-btn completed">✅ Lesson completed</span>
+                {% endif %}
+
+                <!-- الكود الجديد (استبدله بهذا) -->
+                <a class="action-btn chat" href="{{ url_for('classroom', skill_id=skill['id']) }}">
+                    💬 Enter the Classroom
+                </a>
+
+            </div>
+        {% endif %}
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/pages/learn_skill.js') }}" data-skill-id="{{ skill['id'] }}" defer></script>
+
+{% endblock %}

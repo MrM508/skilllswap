@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block title %}Submit a Report{% endblock %}
+{% block content %}
+<div class="report-container" style="max-width: 700px; margin: 40px auto; padding: 20px;">
+    <div class="form-card-2" style="box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 12px; padding: 30px;">
+        <h2 style="color: var(--color-primary); margin-bottom: 10px; text-align: center;">Submit a Report / Suggestion</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 25px;">Help us improve SkillSwap. Your first report each day earns <b>1 point</b>.</p>
+
+        <form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <div style="margin-bottom: 15px;">
+                <label class="label-input" for="report-report_type" style="font-weight: bold;">Type</label>
+                <select id="report-report_type" name="report_type" class="input" required style="width: 100%;">
+                    <option value="suggestion">💡 Suggestion / Idea</option>
+                    <option value="bug">🐞 Bug / Website Error</option>
+                    <option value="account">🚨 Report an Account</option>
+                </select>
+            </div>
+
+            <div id="target-row" style="margin-bottom: 15px; display: none;">
+                <label class="label-input" for="report-target_username" style="font-weight: bold;">Username of the account</label>
+                <input id="report-target_username" type="text" name="target_username" class="input" placeholder="e.g. some_user" maxlength="20" style="width: 100%;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label class="label-input" for="report-subject" style="font-weight: bold;">Subject</label>
+                <input id="report-subject" type="text" name="subject" class="input" placeholder="Brief title of your report" maxlength="120" required style="width: 100%;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label class="label-input" for="report-message" style="font-weight: bold;">Message</label>
+                <textarea id="report-message" name="message" class="input" rows="6" minlength="10" maxlength="3000" placeholder="Describe the issue or suggestion in detail..." required style="width: 100%; resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; font-size: 1.1rem; padding: 12px;">Submit Report</button>
+        </form>
+        <script src="{{ url_for('static', filename='js/pages/report.js') }}" defer></script>
+    </div>
+</div>
+{% endblock %}

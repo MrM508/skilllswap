@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block description %}{{ (skill['description'] or ('Learn ' ~ skill['skill_name'] ~ ' step by step on SkillSwap.'))[:155] }}{% endblock %}
+{% block og_title %}{{ skill['skill_name'] }} - SkillSwap{% endblock %}
+{% block title %}{{ skill['skill_name'] }} - SkillSwap{% endblock %}
+
+{% block content %}
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@type": "Course", "name": skill['skill_name'],
+    "description": (skill['description'] or 'Learn ' ~ skill['skill_name'] ~ ' on SkillSwap.'),
+    "provider": {"@type": "Organization", "name": "SkillSwap", "sameAs": site_url},
+    "inLanguage": lang} | tojson }}
+</script>
+<section class="skill-details-page">
+    <a href="{{ url_for('home') }}" class="details-back">← Back to Home</a>
+
+    <div class="details-hero">
+        <div class="details-hero-content">
+            <span class="details-label">SKILLSWAP LEARNING PATH</span>
+            <h1>{{ skill['skill_name'] }}</h1>
+            <p>{{ skill['description'] or 'Explore this skill and learn step by step with the SkillSwap community.' }}</p>
+            
+            <div class="details-tags">
+                <span>{{ skill['skill_size']|default('full')|capitalize }} Skill</span>
+                <span>{{ lessons_count }} Lessons</span>
+                <span>{{ exams_count }} Short-exam Questions</span>
+                
+                <!-- عرض الكلمات المفتاحية -->
+                {% if skill['keywords'] %}
+                    {% for keyword in skill['keywords'].split(',') %}
+                        {% if keyword.strip() %}
+                            <span style="background: rgba(255,255,255,0.25);">#{{ keyword.strip() }}</span>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}                
+            </div>
+        </div>
+        <div class="details-hero-symbol">✦</div>
+    </div>
+
+    <div class="details-layout">
+        <main class="details-main">
+            <div class="details-card">
+                <div class="details-card-heading">
+                    <span class="details-heading-icon">▤</span>
+                    <div>
+                        <h2>About This Skill</h2>
+                        <p>What you will explore in this learning path.</p>
+                    </div>
+                </div>
+                <p class="details-description">{{ skill['description'] or 'The teacher has not added a detailed description yet.' }}</p>
+            </div>
+
+            <div class="details-card">
+                <div class="details-card-heading">
+                    <span class="details-heading-icon">☷</span>
+                    <div>
+                        <h2>Learning Curriculum</h2>
+                        <p>Explore the lessons, chapters and short exams included in this skill.</p>
+                    </div>
+                </div>
+
+                {% if curriculum %}
+                <div class="curriculum-list">
+                    {% for item in curriculum %}
+                    <div class="curriculum-item">
+                        {% if item.get('type') == 'lesson' %}
+                            <div class="curriculum-number">{{ loop.index }}</div>
+                            <div class="curriculum-content">
+                                <span class="curriculum-type">LESSON</span>
+                                <h3>{{ item.get('title', 'Untitled Lesson') }}</h3>
+                                {% if item.get('explanation') %}<p>{{ item.get('explanation') }}</p>{% endif %}
+                                {% if item.get('keyPoints') %}
+                                <ul>{% for point in item.get('keyPoints', []) %}<li>{{ point }}</li>{% endfor %}</ul>
+                                {% endif %}
+                            </div>
+                        {% elif item.get('type') == 'chapter' %}
+                            <div class="curriculum-number">▤</div>
+                            <div class="curriculum-content">
+                                <span class="curriculum-type">CHAPTER</span>
+                                <h3>{{ item.get('title', 'Untitled Chapter') }}</h3>
+                                {% for lesson in item.get('lessons', []) %}
+                                <div class="chapter-lesson">
+                                    <span>•</span>
+                                    <div>
+                                        <strong>{{ lesson.get('title', 'Untitled Lesson') }}</strong>
+                                        {% if lesson.get('explanation') %}<p>{{ lesson.get('explanation') }}</p>{% endif %}
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% elif item.get('type') == 'exam' %}
+                            <div class="curriculum-number">✓</div>
+                            <div class="curriculum-content">
+                                <span class="curriculum-type">SHORT EXAM</span>
+                                <h3>{{ item.get('title', 'Knowledge Check') }}</h3>
+                                <p>{{ item.get('questions', [])|length }} questions</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                    <p class="no-curriculum">No curriculum details have been added yet.</p>
+                {% endif %}
+
+            </div>
+            <!-- قسم التقييمات -->
+            <div class="reviews-section" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
+                <h3>Ratings & Reviews</h3>
+                
+                <!-- عرض متوسط التقييم -->
+                <div class="average-rating" style="margin-bottom: 20px;">
+                    <span style="font-size: 2rem; font-weight: bold; color: #f5a623;">
+                        ⭐ {{ "%.1f"|format(avg_rating.avg) if avg_rating.avg else "0.0" }}
+                    </span>
+                    <span style="color: #666;">({{ avg_rating.count }} reviews)</span>
+                </div>
+
+                <!-- نموذج التقييم (يظهر فقط للمسجلين في المهارة) -->
+                {% if existing_request %}
+                <div class="review-form" style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+                    <h4>{% if user_rating %}Update your review{% else %}Leave a review{% endif %}</h4>
+                    <form action="{{ url_for('rate_skill', skill_id=skill.id) }}" method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <div class="star-rating" style="margin-bottom: 10px;">
+                            <select aria-label="Rating" name="rating" required style="padding: 8px; font-size: 1.2rem;">
+                                <option value="5" {% if user_rating and user_rating.rating == 5 %}selected{% endif %}>⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+                                <option value="4" {% if user_rating and user_rating.rating == 4 %}selected{% endif %}>⭐⭐⭐⭐ (4 - Good)</option>
+                                <option value="3" {% if user_rating and user_rating.rating == 3 %}selected{% endif %}>⭐⭐⭐ (3 - Average)</option>
+                                <option value="2" {% if user_rating and user_rating.rating == 2 %}selected{% endif %}>⭐⭐ (2 - Poor)</option>
+                                <option value="1" {% if user_rating and user_rating.rating == 1 %}selected{% endif %}>⭐ (1 - Terrible)</option>
+                            </select>
+                        </div>
+                        <textarea aria-label="Share your experience with this skill..." name="comment" rows="3" placeholder="Share your experience with this skill..." style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 10px;">{{ user_rating.comment if user_rating else '' }}</textarea>
+                        <button type="submit" class="btn-primary" style="padding: 10px 20px;">Submit Review</button>
+                    </form>
+                </div>
+                {% endif %}
+
+                <!-- قائمة التقييمات -->
+                <div class="reviews-list">
+                    {% for review in ratings %}
+                    <div class="review-card" style="border-bottom: 1px solid #eee; padding: 15px 0; display: flex; gap: 15px;">
+                        <img src="{{ url_for('static', filename=review.profile_picture or 'default-avatar.png') }}" alt="Avatar" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <strong>{{ review.full_name }}</strong>
+                            <div style="color: #f5a623; margin: 5px 0;">
+                                {% for i in range(review.rating) %}⭐{% endfor %}
+                            </div>
+                            <p style="margin: 5px 0; color: #333;">{{ review.comment }}</p>
+                            <small style="color: #999;">{{ review.created_at[:10] }}</small>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p style="color: #666;">No reviews yet. Be the first to review!</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+
+        <aside class="details-sidebar">
+            <div class="teacher-card">
+                <span class="teacher-card-label">YOUR TEACHER</span>
+                <div class="teacher-avatar">
+                    {% if skill['profile_picture'] %}
+                        <img src="{{ url_for('static', filename=skill['profile_picture']) }}" alt="Teacher profile">
+                    {% else %}
+                        {{ (skill['full_name'] or '?')[0]|upper }}
+                    {% endif %}
+                </div>
+                <h3>{{ skill['full_name'] }}</h3>
+                <p class="teacher-bio">{{ skill['owner_bio'] or 'SkillSwap community member' }}</p>
+            </div>
+
+            <div class="enroll-card">
+                <span class="enroll-label">READY TO LEARN?</span>
+                <h2>Start your learning journey</h2>
+                <p>Enroll now and start learning. Registration is free; points are deducted as you complete lessons and pass the final exam.</p>
+                
+                <!-- بطاقة السعر -->
+                <div class="skill-price-box">
+                    <span>Points per completed lesson</span>
+                    <h2>{{ lesson_price }} <small>Points</small></h2>
+                    <p>Final certificate base fee: {{ base_price }} points</p>
+                </div>
+
+                <!-- الأزرار بناءً على حالة المستخدم -->
+                {% if skill['owner_id'] == session.get('user_id') %}
+                    <!-- 1. صاحب المهارة -->
+                    <div class="own-skill-message">This is your own skill.</div>
+
+                {% elif existing_request %}
+                    <!-- 2. مسجل بالفعل -->
+                    <div class="existing-request">
+                        You are already enrolled in this skill.
+                    </div>
+                    
+                    <div class="enroll-actions-wrapper">
+                        <a href="{{ url_for('skill_learning', skill_id=skill['id']) }}" class="enroll-button">
+                            Go to Course →
+                        </a>
+
+                        {% if existing_request['classroom_active'] %}
+                            <a class="classroom-activate-btn" href="{{ url_for('classroom', skill_id=skill['id']) }}" style="text-decoration: none;">
+                                💬 Enter the Classroom
+                            </a>
+                        {% else %}
+                            <form method="POST" action="{{ url_for('activate_classroom', skill_id=skill['id']) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <button type="submit" class="classroom-activate-btn">
+                                    Activate Classroom →
+                                </button>
+                            </form>
+                            <small class="classroom-hint">
+                                Activate your classroom to communicate with your teacher and classmates.
+                            </small>
+                        {% endif %}
+                    </div>
+
+                {% else %}
+                    <!-- 3. زائر جديد (زر التسجيل) -->
+                    <form method="POST" action="{{ url_for('request_skill_learning', skill_id=skill['id']) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button type="submit" class="enroll-button">
+                            Enroll Now (Free)
+                        </button>
+                    </form>
+                    <small class="classroom-hint" style="margin-top: 10px; display: block; text-align: center; color: #d4d0f5;">
+                        Registration is free. Points are deducted as you complete lessons.
+                    </small>
+                {% endif %}
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

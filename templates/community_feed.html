@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block robots %}noindex,nofollow{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/community_feed.css') }}">{% endblock %}
+{% block title %}Community - SkillSwap{% endblock %}
+
+{% block content %}
+
+
+<div class="community-layout">
+    
+    <!-- ✅ العمود الأيسر: المنشورات -->
+    <div class="feed-column">
+        
+        <!-- إنشاء منشور -->
+        <div class="feed-card" style="padding: 20px;">
+            <form method="POST" action="{{ url_for('create_post') }}" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div style="display: flex; gap: 15px; align-items: flex-start;">
+                    <div class="post-avatar">
+                        {% if current_user['profile_picture'] %}
+                            <img alt="" src="{{ url_for('static', filename=current_user['profile_picture']) }}">
+                        {% else %}
+                            {{ current_user['full_name'][0]|upper }}
+                        {% endif %}
+                    </div>
+                    <textarea aria-label="What do you want to share, ask, or request?" name="content" placeholder="What do you want to share, ask, or request?" required></textarea>
+                </div>
+                
+                <div class="post-actions-bar">
+                    <div style="display: flex; gap: 15px; align-items: center;">
+                        <label class="interaction-btn" style="padding: 5px; color: #6558d3; cursor: pointer;">
+                            📷 Add Image
+                            <input type="file" name="image" accept="image/*" style="display: none;">
+                        </label>
+                        
+                        <select aria-label="Post Type" name="post_type" style="padding: 8px; border-radius: 8px; border: 1px solid #ddd; font-size: 0.9rem; outline: none;">
+                            <option value="general">💬 General Post</option>
+                            <option value="question">❓ Ask Question (Bounty)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="padding: 8px 24px; border-radius: 20px; font-weight: 700;">Post</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- عرض المنشورات -->
+        {% for post in posts %}
+        <div class="feed-card {{ 'question-post' if post.post_type == 'question' }}" id="post-{{ post.id }}">
+            
+            <div class="post-header">
+                <a href="{{ url_for('view_profile', user_id=post.user_id) }}" class="post-avatar">
+                    {% if post.profile_picture %}
+                        <img alt="" src="{{ url_for('static', filename=post.profile_picture) }}">
+                    {% else %}
+                        {{ (post.full_name or '?')[0]|upper }}
+                    {% endif %}
+                </a>
+                <div class="post-meta">
+                    <strong>{{ post.full_name }}</strong>
+                    <a href="#">@{{ post.username }} · {{ post.created_at[:10] }}</a>
+                </div>
+                
+                {% if post.post_type == 'question' %}
+                    <span style="margin-left: auto; background: #f5a623; color: white; padding: 5px 12px; border-radius: 20px; font-weight: 800; font-size: 0.8rem;">
+                        ❓ Question
+                    </span>
+                {% endif %}
+            </div>
+            
+            <div class="post-content">
+                {{ post.content }}
+                {% if post.image_url %}
+                    <img alt="Post image" src="{{ url_for('static', filename=post.image_url) }}" class="post-image">
+                {% endif %}
+            </div>
+
+            <div class="post-stats">
+                <span>👍 {{ post.likes_count }} Likes</span>
+                <span>💬 {{ post.comments_count }} Comments</span>
+            </div>
+
+            <div class="post-interactions">
+                <button class="interaction-btn like-btn {{ 'liked' if post.is_liked }}" data-id="{{ post.id }}">
+                    👍 Like
+                </button>
+                <button class="interaction-btn" data-focus="comment-input-{{ post.id }}">
+                    💬 Comment
+                </button>
+            </div>
+
+            <!-- التعليقات -->
+            <div class="comments-section">
+                {% for comment in post.comments %}
+                <div class="comment">
+                    <div class="comment-avatar">
+                        {{ (comment.full_name or '?')[0]|upper }}
+                    </div>
+                    <div class="comment-body {{ 'accepted-answer' if comment.is_accepted }}">
+                        {% if comment.is_accepted %}
+                            <span class="accepted-badge">✅ Accepted Answer (+3 Pts)</span>
+                        {% endif %}
+                        <strong>{{ comment.full_name }} <a href="{{ url_for('view_profile', user_id=comment.user_id) }}" style="font-weight: normal; color: #888;">@{{ comment.username }}</a></strong>
+                        {{ comment.content }}
+                    </div>
+                    
+                    <!-- زر قبول الإجابة (يظهر فقط لصاحب السؤال) -->
+                    {% if post.user_id == current_user.id and post.post_type == 'question' and not post.accepted_comment_id and comment.user_id != current_user.id %}
+                        <form method="POST" action="{{ url_for('accept_answer', comment_id=comment.id) }}" style="margin-left: 10px;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button type="submit" style="background:#eefbf4; color:#25845c; border:1px solid #a8e6c3; border-radius:8px; cursor:pointer; font-size:0.75rem; font-weight:700; padding:8px 12px; white-space: nowrap;" title="Accept this answer and award 3 points">
+                                ✅ Accept
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <!-- إضافة تعليق -->
+                <form method="POST" action="{{ url_for('comment_post', post_id=post.id) }}" style="display: flex; gap: 10px; margin-top: 15px;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="text" name="content" id="comment-input-{{ post.id }}" placeholder="Write a comment..." style="flex: 1; padding: 10px 15px; border-radius: 20px; border: 1px solid #ddd; outline: none; font-size: 0.9rem;">
+                    <button type="submit" style="background: #6558d3; color: white; border: none; border-radius: 20px; padding: 0 20px; font-weight: bold; cursor: pointer;">Send</button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div style="text-align: center; color: #888; padding: 40px;">
+            No posts found in this category.
+        </div>
+        {% endfor %}
+
+        {% if page > 1 or has_more %}
+        <div style="display:flex; justify-content:center; gap:20px; margin: 10px 0 30px;">
+            {% if page > 1 %}<a href="{{ url_for('community', type=filter_type, page=page-1) }}">← Newer</a>{% endif %}
+            <span style="color:#888;">Page {{ page }}</span>
+            {% if has_more %}<a href="{{ url_for('community', type=filter_type, page=page+1) }}">Older →</a>{% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- ✅ العمود الأيمن: التبويبات الجانبية -->
+    <div class="sidebar-column">
+        <div class="sidebar-widget">
+            <h3>Community</h3>
+            <ul class="filter-list">
+                <li>
+                    <a href="{{ url_for('community', type='all') }}" class="{{ 'active' if filter_type == 'all' or not filter_type }}">
+                        🌐 All Posts
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('community', type='question') }}" class="{{ 'active' if filter_type == 'question' }}">
+                        ❓ Questions
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('community', type='general') }}" class="{{ 'active' if filter_type == 'general' }}">
+                        💬 General
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- يمكنك إضافة ودجات أخرى هنا مثل "Top Contributors" -->
+        <div class="sidebar-widget" style="background: linear-gradient(135deg, #f0ecff, #f8f9ff); border: none;">
+            <h3 style="border: none; color: #6558d3;">💡 Tip</h3>
+            <p style="font-size: 0.9rem; color: #555; line-height: 1.5; margin: 0;">
+                Ask questions using the <strong>❓ Question</strong> type. If someone gives you a great answer, accept it to award them 3 points!
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- سكربتات اللايكات (إن لم تكن موجودة في base.html) -->
+<script src="{{ url_for('static', filename='js/pages/community_feed.js') }}" defer></script>
+{% endblock %}

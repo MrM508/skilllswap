@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% block title %}Audit Log{% endblock %}
+{% block content %}
+<h1>Audit Log</h1>
+<table class="admin-table">
+  <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Reason</th><th>IP</th></tr></thead>
+  <tbody>
+  {% for log in logs %}
+    <tr>
+      <td>{{ log.created_at[:19] }}</td>
+      <td>{{ log.actor_name or '—' }}</td>
+      <td><code>{{ log.action }}</code></td>
+      <td>{{ log.target_type or '' }}{% if log.target_id %} #{{ log.target_id }}{% endif %}</td>
+      <td>{{ log.reason or '—' }}</td>
+      <td><small>{{ log.ip or '—' }}</small></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<div class="pagination">
+  {% if page > 1 %}<a href="?page={{ page-1 }}">← Prev</a>{% endif %}
+  <span>Page {{ page }}</span>
+  {% if has_more %}<a href="?page={{ page+1 }}">Next →</a>{% endif %}
+</div>
+{% endblock %}

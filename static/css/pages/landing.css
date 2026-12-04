@@ -1,0 +1,46 @@
+/* Landing page motion + extras (all disabled under prefers-reduced-motion) */
+@keyframes rise     { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes bob      { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes drift    { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(14px, -12px) scale(1.04); } }
+@keyframes gradient { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+.anim-in { opacity: 0; animation: rise .8s cubic-bezier(.2, .8, .2, 1) forwards; }
+.anim-in.d1 { animation-delay: .15s; }
+.anim-in.d2 { animation-delay: .3s; }
+
+.hero h1 {
+    background: linear-gradient(90deg, #1e1b4b, #6558d3, #ff6b5b, #6558d3, #1e1b4b);
+    background-size: 200% auto; -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: rise .8s cubic-bezier(.2, .8, .2, 1) forwards, gradient 8s linear infinite;
+}
+.hero-img { animation: rise 1s .25s cubic-bezier(.2, .8, .2, 1) both; }
+.stage .card.c1 { animation: bob 5.5s ease-in-out infinite; }
+.stage .card.c2 { animation: bob 6.5s ease-in-out .8s infinite; }
+.stage .card.c3 { animation: bob 6s ease-in-out 1.6s infinite; }
+.stage .circle { animation: drift 11s ease-in-out infinite; }
+.stage .badge, .stage .stat { animation: bob 7s ease-in-out .4s infinite; }
+
+.learncard, .About_skillswap, .our-vision, .why-card-linner { transition: transform .3s ease, box-shadow .3s ease; }
+.learncard:hover, .why-card-linner:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(30, 27, 75, .14); }
+.learncard:hover .card-number { transform: scale(1.08) rotate(-4deg); }
+.card-number { transition: transform .3s ease; }
+.step { animation: bob 2.4s ease-in-out infinite; }
+
+.faq-answer { transition: max-height .35s ease, opacity .3s ease; }
+.faq-icon { transition: transform .3s ease; display: inline-block; }
+.faq-item.active .faq-icon { transform: rotate(45deg); }
+
+.final-cta {
+    margin: 50px auto 70px; max-width: 900px; padding: 46px 24px; text-align: center; border-radius: 24px; color: #fff;
+    background: linear-gradient(120deg, #25215f, #6558d3, #25215f); background-size: 200% auto;
+    animation: gradient 10s linear infinite;
+}
+.final-cta h2 { color: #fff; margin: 0 0 8px; }
+.final-cta p { margin: 0 0 22px; color: #e6e3ff; }
+.final-cta .btn-primary { display: inline-block; padding: 14px 32px; border-radius: 14px; font-size: 1.05rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .anim-in { opacity: 1; animation: none; }
+    .hero h1 { -webkit-text-fill-color: #1e1b4b; color: #1e1b4b; background: none; animation: none; }
+}
