@@ -147,20 +147,29 @@
                     <span class="dash-nav-arrow">→</span>
                 </a>
 
-                <a href="{{ url_for('my_teaching_certificates') }}" class="dash-nav-card color-green">
-                    <div class="dash-nav-icon">🏅</div>
+
+                <!-- زر سريع للوصول إلى منشوراتي -->
+
+
+
+                <!-- زر سريع للوصول إلى منشوراتي -->
+
+                <a href="https://discord.gg/jDTvAv9mz" class="dash-nav-card color-red">
+                    <div class="dash-nav-icon">💬</div>
                     <div>
-                        <h3>Teaching Certificates</h3>
-                        <p>View certificates earned for teaching students.</p>
+                        <h3>Join our Discord</h3>
+                    </div>
+                    <span class="dash-nav-arrow">→</span>
+                </a>   
+
+                <a href="{{ url_for('my_posts') }}" class="dash-nav-card color-red">
+                    <div class="dash-nav-icon">📝</div>
+                    <div>
+                        <h3>My Community Posts</h3>
                     </div>
                     <span class="dash-nav-arrow">→</span>
                 </a>
-                <!-- زر سريع للوصول إلى منشوراتي -->
-                <div style="margin-top: 20px;">
-                    <a href="{{ url_for('my_posts') }}" style="display: inline-flex; align-items: center; gap: 10px; background: var(--color-primary); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s;">
-                        📝 My Community Posts
-                    </a>
-                </div>
+
             </div>
         </main>
 
