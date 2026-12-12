@@ -104,7 +104,22 @@ def init_admin_db():
     conn.commit()
     conn.close()
 
-
+def bootstrap_super_admin(user_id):
+    """Make the account whose VERIFIED email equals ADMIN_BOOTSTRAP_EMAIL the super admin.
+    Works only while no active super admin exists (one-time bootstrap)."""
+    email = os.environ.get("ADMIN_BOOTSTRAP_EMAIL", "").strip().lower()
+    if not email:
+        return False
+    db = _db()
+    if not db.execute("SELECT 1 FROM users WHERE id = ? AND email = ? AND email_verified = 1",
+                      (user_id, email)).fetchone():
+        return False
+    if db.execute("SELECT 1 FROM admin_profiles WHERE appointed_by IS NULL AND is_active = 1").fetchone():
+        return False
+    db.execute("INSERT INTO admin_profiles (user_id, level, appointed_by, is_active) VALUES (?, 1, NULL, 1) "
+               "ON CONFLICT(user_id) DO UPDATE SET level = 1, appointed_by = NULL, is_active = 1", (user_id,))
+    db.commit()
+    return True
 # ------------------------------------------------------------- permissions
 def get_admin_profile(user_id):
     if not user_id:
@@ -200,6 +215,7 @@ def admin_required(min_level=None, permission=None):
             uid = session.get("user_id")
             if not uid:
                 return redirect(url_for("login"))
+            bootstrap_super_admin(uid)
             profile = get_admin_profile(uid)
             if not profile:
                 abort(403)
@@ -217,6 +233,8 @@ def admin_required(min_level=None, permission=None):
 @admin_bp.route("/auth-key", methods=["GET", "POST"])
 def auth_admin():
     uid = session.get("user_id")
+    if uid:
+        bootstrap_super_admin(uid)
     if not uid or not get_admin_profile(uid):
         abort(403)
     if not master_key_configured():
