@@ -6,7 +6,6 @@
 {% block content %}
 <section class="dash-page">
     
-    <!-- الترحيب -->
     <div class="dash-header">
         <div>
             <span class="dash-eyebrow">DASHBOARD</span>
@@ -18,11 +17,8 @@
 
     <div class="dash-layout">
         
-        <!-- ================= الجانب الأيسر: الإحصائيات والمخطط ================= -->
-        <!-- ================= الجانب الأيسر: الإحصائيات والمخطط ================= -->
         <aside class="dash-sidebar">
             
-            <!-- الستريك (Streak) الحقيقي -->
             <div class="dash-card streak-card">
                 <div class="streak-info">
                     <span class="streak-fire" {% if streak == 0 %}style="filter: grayscale(1); opacity: 0.5;"{% endif %}>🔥</span>
@@ -39,16 +35,13 @@
                 </div>
             </div>
 
-            <!-- مخطط جيت هاب (الحقيقي) -->
             <div class="dash-card">
                 <h3 class="dash-card-title">Learning Contributions</h3>
                 <p class="dash-card-sub">Your activity over the last 3 months</p>
                 
                 <div class="github-chart-container">
-                    <!-- نمرر البيانات عبر data-attribute للجافاسكربت -->
                     <div class="github-chart" id="contribution-chart" 
                          data-activity='{{ activity_map | tojson }}'>
-                        <!-- سيتم ملء المربعات هنا عبر JavaScript -->
                     </div>
                     <div class="github-legend">
                         <span>Less</span>
@@ -62,7 +55,6 @@
                 </div>
             </div>
 
-            <!-- الإحصائيات الكتابية الحقيقية -->
             <div class="dash-card dash-stats">
                 <div class="stat-item">
                     <span class="stat-icon">🎓</span>
@@ -88,10 +80,8 @@
             </div>
             
         </aside>
-        <!-- ================= الجانب الأيمن: الأوسمة والبطاقات ================= -->
         <main class="dash-main">
             
-            <!-- الأوسمة (مكان مؤقت) -->
             <div class="dash-card badges-card">
                 <div class="badges-header">
                     <h3 class="dash-card-title">Your Badges</h3>
@@ -104,10 +94,8 @@
                 </div>
             </div>
 
-            <!-- بطاقات التنقل السريع -->
             <div class="dash-nav-grid">
                 
-                <!-- إدارة المهارات التي أعلمها -->
                 <a href="{{ url_for('my_taught_skills') }}" class="dash-nav-card color-blue">
                     <div class="dash-nav-icon">📤</div>
                     <div>
@@ -117,7 +105,6 @@
                     <span class="dash-nav-arrow">→</span>
                 </a>
 
-                <!-- المهارات التي أتعلمها -->
                 <a href="{{ url_for('my_learning_skills') }}" class="dash-nav-card color-coral">
                     <div class="dash-nav-icon">📥</div>
                     <div>
@@ -127,7 +114,6 @@
                     <span class="dash-nav-arrow">→</span>
                 </a>
 
-                <!-- البروفايل -->
                 <a href="{{ url_for('profile') }}" class="dash-nav-card color-yellow">
                     <div class="dash-nav-icon">👤</div>
                     <div>
@@ -146,13 +132,6 @@
                     </div>
                     <span class="dash-nav-arrow">→</span>
                 </a>
-
-
-                <!-- زر سريع للوصول إلى منشوراتي -->
-
-
-
-                <!-- زر سريع للوصول إلى منشوراتي -->
 
                 <a href="https://discord.gg/jDTvAv9mz" class="dash-nav-card color-red">
                     <div class="dash-nav-icon">💬</div>
@@ -176,6 +155,5 @@
     </div>
 </section>
 
-<!-- سكريبت لتوليد مخطط جيت هاب -->
 <script src="{{ url_for('static', filename='js/pages/dashboard.js') }}" defer></script>
 {% endblock %}

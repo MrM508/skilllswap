@@ -105,11 +105,9 @@
                 {% endif %}
 
             </div>
-            <!-- قسم التقييمات -->
             <div class="reviews-section" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
                 <h3>Ratings & Reviews</h3>
                 
-                <!-- عرض متوسط التقييم -->
                 <div class="average-rating" style="margin-bottom: 20px;">
                     <span style="font-size: 2rem; font-weight: bold; color: #f5a623;">
                         ⭐ {{ "%.1f"|format(avg_rating.avg) if avg_rating.avg else "0.0" }}
@@ -117,7 +115,6 @@
                     <span style="color: #666;">({{ avg_rating.count }} reviews)</span>
                 </div>
 
-                <!-- نموذج التقييم (يظهر فقط للمسجلين في المهارة) -->
                 {% if existing_request %}
                 <div class="review-form" style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
                     <h4>{% if user_rating %}Update your review{% else %}Leave a review{% endif %}</h4>
@@ -138,7 +135,6 @@
                 </div>
                 {% endif %}
 
-                <!-- قائمة التقييمات -->
                 <div class="reviews-list">
                     {% for review in ratings %}
                     <div class="review-card" style="border-bottom: 1px solid #eee; padding: 15px 0; display: flex; gap: 15px;">
@@ -149,7 +145,7 @@
                                 {% for i in range(review.rating) %}⭐{% endfor %}
                             </div>
                             <p style="margin: 5px 0; color: #333;">{{ review.comment }}</p>
-                            <small style="color: #999;">{{ review.created_at[:10] }}</small>
+                            <small style="color: #999;">{{ (review.created_at|string)[:10] }}</small>
                         </div>
                     </div>
                     {% else %}

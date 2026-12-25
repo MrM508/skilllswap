@@ -6,7 +6,6 @@
 {% block content %}
 <section class="manage-page">
     
-    <!-- الترحيب -->
         <div class="manage-header">
             <div>
                 <span class="home-eyebrow">TEACHING DASHBOARD</span>
@@ -27,7 +26,6 @@
             {% for skill in skills %}
             <div class="manage-skill-card">
                 
-                <!-- رأس البطاقة -->
                 <div class="manage-skill-header">
                     <div>
                         <h2>{{ skill.skill_name }}</h2>
@@ -38,14 +36,12 @@
                         <span>🏅 {{ skill.graduated_students|length }} teaching certificates earned</span>
                         <a href="{{ url_for('skill_details', skill_id=skill.id) }}">View Skill Page →</a>
                     </div>
-                    <!-- زر دخول الفصل الخاص بهذه المهارة -->
                     <a href="{{ url_for('classroom', skill_id=skill.id) }}" class="classroom-btn">
                         💬 Enter Classroom
                     </a>
                 </div>
 
                 <div class="manage-skill-body">
-                    <!-- الطلاب الحاليون (لم يكملوا) -->
                     <div class="students-column">
                         <h3 class="students-title">
                             Current Students 
@@ -69,7 +65,6 @@
                         {% endif %}
                     </div>
 
-                    <!-- الطلاب المتخرجون (أكملوا) -->
                     <div class="students-column">
                         <h3 class="students-title">
                             Graduated Students
@@ -94,7 +89,6 @@
                     </div>
                 </div>
 
-                <!-- ✅ قسم التقييمات والتعليقات -->
                 <div style="margin-top: 20px; border-top: 1px solid #ddd; padding-top: 15px;">
                     <details>
                         <summary style="cursor: pointer; font-weight: bold; font-size: 1.1rem; color: var(--color-primary); display: flex; align-items: center; gap: 10px;">
@@ -115,7 +109,7 @@
                                             {% for i in range(review.rating) %}⭐{% endfor %}
                                         </span>
                                         <div style="font-size: 0.85rem; color: #888; margin-top: 2px;">
-                                            {{ review.created_at[:10] }}
+                                            {{ (review.created_at|string)[:10] }}
                                         </div>
                                         <p style="margin: 5px 0 0 0; color: #333;">{{ review.comment }}</p>
                                     </div>

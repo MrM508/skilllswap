@@ -23,7 +23,7 @@
             <div class="history-content">
                 <h3>{{ n.title }}</h3>
                 <p style="margin:0 0 6px; color:#444;">{{ n.content }}</p>
-                <span class="history-date">{{ n.created_at[:16] }}</span>
+                <span class="history-date">{{ (n.created_at|string)[:16] }}</span>
             </div>
         </div>
     {% else %}

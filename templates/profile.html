@@ -9,7 +9,6 @@
 
 <section class="profile-page">
     
-    <!-- Profile Header -->
     <div class="profile-header-card">
         <div class="profile-avatar-wrap">
             <div class="profile-avatar">
@@ -28,7 +27,6 @@
     </div>
 
     <div class="profile-layout">
-        <!-- Sidebar: Edit Form -->
         <aside class="edit-card">
             <h3>✏️ Edit Profile</h3>
             <form method="POST" action="{{ url_for('edit_profile') }}" enctype="multipart/form-data">
@@ -53,7 +51,6 @@
             </form>
         </aside>
 
-        <!-- Main Content: Tabs -->
         <main class="content-card">
             <div class="tabs">
                 <button class="tab-btn active" data-tab="tab-skills">📚 Skills</button>
@@ -61,7 +58,6 @@
                 <button class="tab-btn" data-tab="tab-friends">🤝 Friends</button>
             </div>
 
-            <!-- Tab 1: Skills -->
             <div id="tab-skills" class="tab-content active">
                 <h3 style="margin-top:0;">Skills I Taught</h3>
                 {% if taught_skills %}
@@ -88,11 +84,10 @@
                 {% endif %}
             </div>
 
-            <!-- Tab 2: Badges & Certificates -->
             <div id="tab-badges" class="tab-content">
                 <h3 style="margin-top:0;">My Badges</h3>
                 <div class="badge-grid" style="margin-bottom: 30px;">
-                    <!-- Placeholder Badges for now -->
+
                     <div class="badge-item">
                         <div class="badge-icon">🌱</div>
                         <div class="badge-title">First Steps</div>
@@ -112,7 +107,7 @@
                             <div class="cert-item">
                                 <div class="cert-info">
                                     <h4>{{ cert['skill_name'] }}</h4>
-                                    <small>Issued on {{ cert['issued_at'][:10] }}</small>
+                                    <small>Issued on {{ (cert['issued_at']|string)[:10] }}</small>
                                 </div>
                                 <a href="{{ url_for('certificate', certificate_id=cert['id']) }}" class="cert-btn">View</a>
                             </div>
@@ -131,7 +126,7 @@
                             <div class="cert-item">
                                 <div class="cert-info">
                                     <h4>{{ cert['skill_name'] }}</h4>
-                                    <small>Taught {{ cert['learner_name'] }} · {{ cert['issued_at'][:10] }}</small>
+                                    <small>Taught {{ cert['learner_name'] }} · {{ (cert['issued_at']|string)[:10] }}</small>
                                 </div>
                                 <a href="{{ url_for('teaching_certificate', cert_id=cert['id']) }}" class="cert-btn" style="background:#eefbf4; color:#25845c;">View</a>
                             </div>
@@ -163,12 +158,12 @@
                         </div>
                         
                         <div style="display: flex; gap: 10px;">
-                            <!-- زر القبول -->
+
                             <form action="{{ url_for('accept_friend_request', request_id=req.request_id) }}" method="POST" style="margin: 0;">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                                 <button type="submit" style="background: #25845c; color: white; border: none; padding: 6px 15px; border-radius: 6px; cursor: pointer; font-weight: bold;">Accept</button>
                             </form>
-                            <!-- زر الرفض -->
+
                             <form action="{{ url_for('decline_friend_request', request_id=req.request_id) }}" method="POST" style="margin: 0;">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                                 <button type="submit" style="background: #d93025; color: white; border: none; padding: 6px 15px; border-radius: 6px; cursor: pointer; font-weight: bold;">Decline</button>
@@ -180,7 +175,6 @@
             </div>
             {% endif %}
 
-            <!-- ✅ قسم قائمة الأصدقاء -->
             <div class="friends-list-section" style="background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
                 <h3 style="color: var(--color-primary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
                     🤝 My Friends

@@ -16,7 +16,6 @@
         </div>
         
         <div class="cr-sidebar-body">
-            <!-- المجموعة العامة -->
             <a href="{{ url_for('classroom', skill_id=skill['id'], chat='group') }}" class="cr-user-item {{ 'active' if chat_mode == 'group' }}">
                 <div class="cr-avatar group">#</div>
                 <div class="cr-info">
@@ -27,7 +26,6 @@
 
             <div class="cr-section-title">PRIVATE CONVERSATIONS</div>
 
-            <!-- المعلم (تم تصحيح الرابط هنا) -->
             {% if not is_teacher %}
             <a href="{{ url_for('classroom', skill_id=skill['id'], chat='teacher') }}" class="cr-user-item {{ 'active' if chat_mode == 'teacher' }}">
                 <div class="cr-avatar teacher">
@@ -44,7 +42,6 @@
             </a>
             {% endif %}
 
-            <!-- الطلاب (تم تصحيح الروابط هنا) -->
             {% for student in students %}
                 {% if is_teacher %}
                 <a href="{{ url_for('classroom', skill_id=skill['id'], student_id=student['id']) }}" class="cr-user-item {{ 'active' if active_student and active_student.id == student.id }}">
@@ -71,7 +68,6 @@
         </div>
     </aside>
 
-    <!-- منطقة الدردشة -->
     <main class="cr-chat">
         <div class="cr-chat-header">
             <div class="cr-avatar" style="width:40px; height:40px;">
@@ -96,7 +92,7 @@
                     {% endif %}
                     <div class="cr-msg-bubble">
                         {{ msg.content }}
-                        <span class="cr-msg-time">{{ (msg.created_at or "")[11:16] }}</span>
+                        <span class="cr-msg-time">{{ ((msg.created_at or "")|string)[11:16] }}</span>
                     </div>
                 </div>
             {% else %}

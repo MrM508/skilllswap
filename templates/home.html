@@ -7,53 +7,26 @@
 {% block content %}
 
 <section class="home-page">
-
-    <!-- Welcome Header -->
     <div class="home-hero">
-
         <div class="home-welcome">
             <span class="home-eyebrow">YOUR LEARNING SPACE</span>
+            <h1>Welcome, {{ current_user['full_name'] }}</h1>
+            <p>What would you like to learn today?</p>
+        </div>  
 
-            <h1>
-                Welcome, {{ current_user['full_name'] }}
-            </h1>
-
-            <p>
-                What would you like to learn today?
-            </p>
-        </div>
-
-        <a href="{{ url_for('create_skill_page') }}"
-           class="home-create-btn">
-            <span>＋</span>
+        <a href="{{ url_for('create_skill_page') }}" class="home-create-btn"><span>＋</span>
             Share a Skill
         </a>
-
     </div>
 
 
-    <!-- Search -->
-    <form class="home-search" method="GET"
-          action="{{ url_for('home') }}">
-
+    <form class="home-search" method="GET" action="{{ url_for('home') }}">
         <span class="search-symbol">⌕</span>
-
-        <input
-            type="search"
-            name="q"
-            value="{{ query }}"
-            placeholder="Search for a skill, for example Python..."
-            aria-label="Search skills"
-        >
-
-        <button type="submit">
-            Search
-        </button>
-
+        <input type="search" name="q" value="{{ query }}" placeholder="Search for a skill, for example Python..." aria-label="Search skills">
+        <button type="submit">Search</button>
     </form>
 
 
-    <!-- Quick Access -->
     <div class="home-section">
 
         <div class="section-heading">
@@ -184,7 +157,6 @@
                 <p class="skill-description">
                     {{ r['description'] or 'Discover this skill and explore its learning path.' }}
                 </p>
-                <!-- عرض الكلمات المفتاحية -->
                 {% if r['keywords'] %}
                 <div class="skill-keywords">
                     {% for keyword in r['keywords'].split(',') %}

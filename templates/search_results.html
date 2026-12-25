@@ -6,17 +6,14 @@
 {% block content %}
 <section class="home-page" id="search-results-page">
     
-    <!-- شريط البحث -->
     <form class="home-search" method="GET" action="{{ url_for('search_results') }}" id="search-form">
         <span class="search-symbol">⌕</span>
         <input aria-label="Search for a skill..." type="search" name="q" value="{{ query }}" placeholder="Search for a skill...">
-        <!-- نحتفظ بقيم الفلاتر الحالية عند البحث من جديد -->
         <input type="hidden" name="size" id="hidden-size" value="{{ size_filter }}">
         <input type="hidden" name="lessons" id="hidden-lessons" value="{{ lesson_filter }}">
         <button type="submit">Search</button>
     </form>
 
-    <!-- شريط الفلاتر -->
     <div class="filters-bar">
         <div class="filter-group">
             <label for="size-filter">Skill Size:</label>
@@ -47,11 +44,9 @@
         <span class="skills-count" id="results-count">{{ total }} Results</span>
     </div>
 
-    <!-- شبكة النتائج -->
     <div class="recommended-grid" id="results-grid" data-page="{{ current_page or 1 }}" data-has-more="{{ 'true' if has_more else 'false' }}">
         {% if skills %}
             {% for r in skills %}
-                <!-- تصميم الكارت (نفس تصميم الصفحة الرئيسية) -->
                 <a href="{{ url_for('skill_details', skill_id=r['id']) }}" class="recommended-card">
                     <div class="skill-card-top">
                         <span class="skill-level">{{ r['skill_size']|capitalize }}</span>
@@ -64,7 +59,6 @@
                         {{ r['description'] or 'Discover this skill and explore its learning path.' }}
                     </p>
 
-                    <!-- عرض الكلمات المفتاحية -->
                     {% if r['keywords'] %}
                     <div class="skill-keywords">
                         {% for keyword in r['keywords'].split(',') %}
@@ -96,7 +90,6 @@
         {% endif %}
     </div>
 
-    <!-- مؤشر التحميل -->
     {% if has_more %}
         <div id="loading-trigger" style="text-align: center; padding: 40px; color: var(--color-muted);">
             Loading more skills...

@@ -161,7 +161,7 @@
                         <h4 style="margin: 0 0 10px; color: var(--color-primary); font-size: 0.95rem;">Your Previous Attempts</h4>
                         <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--color-muted);">
                             <span>
-                                Last attempt: <strong>{{ history.last_attempt[:16] }}</strong>
+                                Last attempt: <strong>{{ (history.last_attempt|string)[:16] }}</strong>
                             </span>
                             {% if history.passed %}<span style="color: #25845c; font-weight: bold;">{% else %}<span style="color: #d93025; font-weight: bold;">{% endif %}
                                 Score: {{ history.score }}% {% if history.passed %}(Passed){% else %}(Failed){% endif %}
@@ -268,7 +268,6 @@
                 </ul>
             {% endif %}
 
-            <!-- أزرار الإجراءات -->
             <div class="lesson-actions">
                 {% if not current_block.completed and not current_block.locked %}
                     <button class="action-btn primary complete-btn"
@@ -284,7 +283,6 @@
                     <span class="action-btn completed">✅ Lesson completed</span>
                 {% endif %}
 
-                <!-- الكود الجديد (استبدله بهذا) -->
                 <a class="action-btn chat" href="{{ url_for('classroom', skill_id=skill['id']) }}">
                     💬 Enter the Classroom
                 </a>

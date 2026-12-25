@@ -20,7 +20,7 @@
       <td>{{ u.points }}</td>
       <td>
         {% if u.is_banned %}<span class="badge-danger">Banned</span>{% endif %}
-        {% if u.suspended_until %}<span class="badge-warn">Until {{ u.suspended_until[:16] }}</span>{% endif %}
+        {% if u.suspended_until %}<span class="badge-warn">Until {{ (u.suspended_until|string)[:16] }}</span>{% endif %}
         {% if u.active_bans %}<small>({{ u.active_bans }} active)</small>{% endif %}
       </td>
       <td class="actions-cell">

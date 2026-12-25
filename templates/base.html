@@ -25,6 +25,11 @@
     <script src="{{ url_for('static', filename='js/core.js') }}" defer></script>
     {% block head %}{% endblock %}
 </head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <body>
     <a class="skip-link" href="#main">{{ t("Skip to content") }}</a>
 
@@ -71,7 +76,6 @@
             {% endif %}
         </nav>
     </header>
-    <!-- حاوية الإشعارات العائمة -->
     <div class="flash-container" id="flash-container" role="status" aria-live="polite">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
@@ -128,17 +132,12 @@
         </div>
         
         <div class="footer-bottom">
-            <a href="{{ url_for('set_language', code='ar' if lang == 'en' else 'en') }}" class="lang-toggle">{{ 'العربية' if lang == 'en' else 'English' }}</a> ·
             &copy; {{ current_year }} SkillSwap. {{ t("All rights reserved.") }}
         </div>
     </footer>
 <script defer src="https://ethiodeploy.com/beacon.js" data-project="skilllswap"></script>
 <script src="{{ url_for('static', filename='vendor/confetti.browser.js') }}"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJBWQZGP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+
 </body>
 </html>

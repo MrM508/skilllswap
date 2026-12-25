@@ -7,7 +7,6 @@
 {% block content %}
 <section class="manage-page">
 
-    <!-- الترحيب -->
     <div class="manage-header">
         <div>
             <span class="home-eyebrow">LEARNING DASHBOARD</span>
@@ -19,11 +18,9 @@
 
     <div class="learning-layout">
 
-        <!-- ============= الجانب الأيمن: المهارات الجارية ============= -->
         <main class="learning-main">
             <div class="learning-columns">
 
-                <!-- المهارات التي أتعلمها الآن -->
                 <div class="learning-card">
                     <div class="learning-card-header">
                         <h2>📥 Currently Learning</h2>
@@ -45,17 +42,15 @@
                                     </div>
                                 </div>
 
-                                <!-- شريط التقدم -->
                                 <div class="progress-row">
                                     <div class="progress-bar-track">
-                                        <div class="progress-bar-fill" style="width: {{ item.progress | int }}%;"></div>
+                                        <progress class="progress-bar-fill" max="100" value="{{ item.progress | int }}"></progress>
                                     </div>
                                     <span class="progress-label">
                                         {{ item.done_lessons }} / {{ item.total_lessons }} &middot; {{ item.progress }}%
                                     </span>
                                 </div>
 
-                                <!-- الأزرار -->
                                 <div class="learning-item-actions">
                                     <a href="{{ url_for('skill_learning', skill_id=item.skill_id) }}"
                                        class="classroom-btn">
@@ -82,7 +77,6 @@
             </div>
         </main>
 
-        <!-- ============= الجانب الأيسر: المهارات المكتملة ============= -->
         <aside class="learning-sidebar">
             <div class="learning-card">
                 <div class="learning-card-header">
@@ -97,7 +91,7 @@
                             <div class="completed-main">
                                 <strong>{{ item.skill_name }}</strong>
                                 <small>
-                                    Completed on {{ item.completed_at[:10] }}
+                                    Completed on {{ (item.completed_at|string)[:10] }}
                                 </small>
                             </div>
 

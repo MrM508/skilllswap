@@ -25,7 +25,7 @@
                         {% else %}
                             <span style="background: #25845c; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">💬 General</span>
                         {% endif %}
-                        <span style="color: #888; font-size: 0.9rem;">{{ post.created_at[:10] }}</span>
+                        <span style="color: #888; font-size: 0.9rem;">{{ (post.created_at|string)[:10] }}</span>
                         <span style="color: #888; font-size: 0.9rem;">👍 {{ post.likes_count }} · 💬 {{ post.comments_count }}</span>
                     </div>
                     
@@ -42,12 +42,10 @@
                     </div>
                 </div>
 
-                <!-- عرض المنشور -->
                 <div id="post-content-{{ post.id }}">
                     <p style="margin: 0; color: #333; font-size: 1rem; line-height: 1.6; white-space: pre-wrap;">{{ post.content }}</p>
                 </div>
 
-                <!-- نموذج التعديل -->
                 <div id="edit-form-{{ post.id }}" style="display: none; margin-top: 15px;">
                     <form method="POST" action="{{ url_for('edit_post', post_id=post.id) }}">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

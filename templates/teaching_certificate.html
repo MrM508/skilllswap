@@ -9,7 +9,7 @@
 <div class="cert-wrap">
     <div class="certificate">
         <div class="cert-inner">
-            <div class="cert-mark">🏅 SKILLSWAP TEACHING AWARD</div>
+            <div class="cert-mark"> SKILLSWAP TEACHING AWARD</div>
             <h1>Certificate of Teaching</h1>
             <p class="cert-subtitle">This certificate is proudly presented to</p>
             <div class="cert-name">{{ certificate.teacher_name }}</div>
@@ -25,14 +25,14 @@
                     <p class="cert-signature-role">Founder &amp; CEO</p>
                 </div>
                 <div class="cert-signature">
-                    <div class="cert-signature-line"></div>
+                    <div class="cert-signature-line" style="font-family: cursive; font-style: italic;">H.M</div>
                     <p class="cert-signature-name">Verified by SkillSwap</p>
                     <p class="cert-signature-role">Platform Verification</p>
                 </div>
             </div>
 
             <div class="cert-footer">
-                <span>Issued on {{ certificate.issued_at[:10] }}</span>
+                <span>Issued on {{ (certificate.issued_at|string)[:10] }}</span>
                 <span class="cert-code">ID: {{ certificate.certificate_code }}</span>
             </div>
         </div>

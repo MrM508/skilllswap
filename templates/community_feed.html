@@ -9,10 +9,8 @@
 
 <div class="community-layout">
     
-    <!-- ✅ العمود الأيسر: المنشورات -->
     <div class="feed-column">
         
-        <!-- إنشاء منشور -->
         <div class="feed-card" style="padding: 20px;">
             <form method="POST" action="{{ url_for('create_post') }}" enctype="multipart/form-data">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -45,7 +43,6 @@
             </form>
         </div>
 
-        <!-- عرض المنشورات -->
         {% for post in posts %}
         <div class="feed-card {{ 'question-post' if post.post_type == 'question' }}" id="post-{{ post.id }}">
             
@@ -59,7 +56,7 @@
                 </a>
                 <div class="post-meta">
                     <strong>{{ post.full_name }}</strong>
-                    <a href="#">@{{ post.username }} · {{ post.created_at[:10] }}</a>
+                    <a href="#">@{{ post.username }} · {{ (post.created_at|string)[:10] }}</a>
                 </div>
                 
                 {% if post.post_type == 'question' %}
@@ -90,7 +87,6 @@
                 </button>
             </div>
 
-            <!-- التعليقات -->
             <div class="comments-section">
                 {% for comment in post.comments %}
                 <div class="comment">
@@ -105,7 +101,6 @@
                         {{ comment.content }}
                     </div>
                     
-                    <!-- زر قبول الإجابة (يظهر فقط لصاحب السؤال) -->
                     {% if post.user_id == current_user.id and post.post_type == 'question' and not post.accepted_comment_id and comment.user_id != current_user.id %}
                         <form method="POST" action="{{ url_for('accept_answer', comment_id=comment.id) }}" style="margin-left: 10px;">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -117,7 +112,6 @@
                 </div>
                 {% endfor %}
 
-                <!-- إضافة تعليق -->
                 <form method="POST" action="{{ url_for('comment_post', post_id=post.id) }}" style="display: flex; gap: 10px; margin-top: 15px;">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                     <input type="text" name="content" id="comment-input-{{ post.id }}" placeholder="Write a comment..." style="flex: 1; padding: 10px 15px; border-radius: 20px; border: 1px solid #ddd; outline: none; font-size: 0.9rem;">
@@ -140,7 +134,6 @@
         {% endif %}
     </div>
 
-    <!-- ✅ العمود الأيمن: التبويبات الجانبية -->
     <div class="sidebar-column">
         <div class="sidebar-widget">
             <h3>Community</h3>
@@ -163,7 +156,6 @@
             </ul>
         </div>
         
-        <!-- يمكنك إضافة ودجات أخرى هنا مثل "Top Contributors" -->
         <div class="sidebar-widget" style="background: linear-gradient(135deg, #f0ecff, #f8f9ff); border: none;">
             <h3 style="border: none; color: #6558d3;">💡 Tip</h3>
             <p style="font-size: 0.9rem; color: #555; line-height: 1.5; margin: 0;">
@@ -173,6 +165,5 @@
     </div>
 </div>
 
-<!-- سكربتات اللايكات (إن لم تكن موجودة في base.html) -->
 <script src="{{ url_for('static', filename='js/pages/community_feed.js') }}" defer></script>
 {% endblock %}

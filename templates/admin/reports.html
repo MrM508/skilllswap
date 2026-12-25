@@ -10,7 +10,7 @@
     <tbody>
     {% for r in reports %}
       <tr>
-        <td>{{ r.created_at[:10] }}</td>
+        <td>{{ (r.created_at|string)[:10] }}</td>
         <td>{{ r.full_name }}</td>
         <td>
           {% if r.report_type == 'bug' %}🐞 Bug

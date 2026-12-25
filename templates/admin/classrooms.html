@@ -1,12 +1,29 @@
 {% extends "admin/base.html" %}
 {% block title %}Classrooms{% endblock %}
 {% block content %}
+
+
+
+
 <h1>Classrooms</h1>
+
 <p class="muted">Moderators can read the public group chat only. Private teacher/student conversations are not accessible.</p>
+
 <div class="admin-card">
+
   <table class="admin-table">
-    <thead><tr><th>Skill</th><th>Teacher</th><th>Students</th><th></th></tr></thead>
+  
+    <thead>
+      <tr>
+        <th>Skill</th>
+        <th>Teacher</th>
+        <th>Students</th>
+        <th></th>
+      </tr>
+    </thead>
+    
     <tbody>
+    
     {% for s in skills %}
       <tr>
         <td>{{ s.skill_name }}</td>
@@ -18,6 +35,7 @@
       <tr><td colspan="4" class="muted">No classrooms yet.</td></tr>
     {% endfor %}
     </tbody>
+    
   </table>
 </div>
 {% endblock %}

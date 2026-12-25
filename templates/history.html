@@ -14,14 +14,12 @@
         </div>
     </div>
 
-    <!-- شريط البحث -->
     <form class="history-search" method="GET" action="{{ url_for('history') }}">
         <span class="search-symbol">⌕</span>
         <input aria-label="Search your history..." type="search" name="q" value="{{ query }}" placeholder="Search your history...">
         <button type="submit">Search</button>
     </form>
 
-    <!-- قائمة السجل -->
     <div class="history-timeline">
         {% if activities %}
             {% for activity in activities %}
@@ -31,7 +29,7 @@
                     </div>
                     <div class="history-content">
                         <h3>{{ activity.title }}</h3>
-                        <span class="history-date">{{ activity.date[:16] }}</span>
+                        <span class="history-date">{{ (activity.date|string)[:16] }}</span>
                     </div>
                     {% if activity.points != 0 %}
                         <div class="history-points {{ 'negative' if activity.points < 0 else 'positive' }}">

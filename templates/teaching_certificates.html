@@ -37,7 +37,7 @@
                     <div style="display: flex; justify-content: space-between; 
                                 font-size: .85rem; color: #777; 
                                 border-top: 1px solid #eee; padding-top: 12px;">
-                        <span>Issued: {{ cert.issued_at[:10] }}</span>
+                        <span>Issued: {{ (cert.issued_at|string)[:10] }}</span>
                         <span style="font-family: monospace; color: #25845c; font-weight: 700;">
                             {{ cert.certificate_code }}
                         </span>

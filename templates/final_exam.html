@@ -14,7 +14,6 @@
         </div>
     {% else %}
         
-        <!-- شاشة البداية -->
         <div id="final-intro" class="exam-card">
             <div style="text-align: center; padding: 20px;">
                 <div style="font-size: 4rem; margin-bottom: 15px;">🎓</div>
@@ -33,7 +32,6 @@
             </div>
         </div>
 
-        <!-- الفورم (مخفي) -->
         <form id="final-form" class="exam-card" style="display: none;" data-submit-url="{{ url_for('submit_final_exam', skill_id=skill['id']) }}">
             <input type="hidden" id="exam-token" value="{{ token }}">
             {% for q in questions %}
